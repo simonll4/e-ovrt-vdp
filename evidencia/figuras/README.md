@@ -7,7 +7,7 @@ estados en castellano.
 | Figura | Qué muestra | Dónde se usa | Archivos |
 |---|---|---|---|
 | **A** | Los tres servicios, la consola, los dos canales por los que se hablan y el orden en que arrancan | [Arquitectura](../../plataforma/02-arquitectura.md) | [claro](fig-a-vista-de-procesos.svg) · [oscuro](fig-a-vista-de-procesos-oscuro.svg) · [PNG](fig-a-vista-de-procesos.png) |
-| **C** | Un cuadro de video con una alerta confirmada, y cuatro llamadas que lo explican | [Inicio](../../README.md) · [Flujo de una alerta](../../plataforma/03-flujo-de-una-alerta.md#cómo-se-ve) | [con llamadas](fig-c-alerta-confirmada-anotada.png) · [sin llamadas](fig-c-alerta-confirmada.png) · [cuadro completo](fig-c-alerta-confirmada-completa.png) |
+| **C** | Un cuadro de video con una alerta confirmada, y cuatro llamadas que lo explican | [Inicio](../../README.md) · [Flujo de una alerta](../../plataforma/03-flujo-de-una-alerta.md#cómo-se-ve) | [claro](fig-c-alerta-confirmada-anotada.png) · [oscuro](fig-c-alerta-confirmada-anotada-oscuro.png) · [sin llamadas](fig-c-alerta-confirmada.png) · [el cuadro original](fig-c-alerta-confirmada-completa.png) |
 | **D** | Cuánto se pierde mirando menos cuadros por segundo, por escena y por sujeto | [Resultados](../../resultados/README.md#5-funciona-en-vivo) | [claro](fig-d-f1-segun-cuadros.svg) · [oscuro](fig-d-f1-segun-cuadros-oscuro.svg) · [PNG](fig-d-f1-segun-cuadros.png) |
 | **E** | Los cinco estados por los que pasa una falta, y un episodio en el tiempo | [Flujo de una alerta](../../plataforma/03-flujo-de-una-alerta.md) | [claro](fig-e-maquina-de-estados.svg) · [oscuro](fig-e-maquina-de-estados-oscuro.svg) · [PNG](fig-e-maquina-de-estados.png) |
 
@@ -33,7 +33,9 @@ estados en castellano.
 
 - **A y E** se dibujan desde el diseño: la arquitectura y los estados que define el plano de control.
 - **C** parte de un cuadro del clip `a_p1_c04`, del rodaje propio, con las cajas que dibujó el programa de
-  `defensa/` de `e-ovrt_experimental-setup`. El script solo agrega las llamadas.
+  `defensa/` de `e-ovrt_experimental-setup`. El script agrega las llamadas y cambia la barra de tiempo del
+  video por una línea a escala, con los tiempos que registró la prueba
+  [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md).
 - **D** lee los resultados de ocho pruebas y los intervalos de
   [DEN-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-07/README.md). **Falla** si
   la ventaja publicada no es la resta de los dos F1.
@@ -54,8 +56,9 @@ python3 fig_f_frontera_juzgabilidad.py
 ```
 
 La B y la D necesitan el repositorio `e-ovrt_experimental-setup` clonado al lado de éste, o la variable
-`EOVRT_RESULTS` con la ruta de su carpeta `results/`. Si los datos no cambiaron, los archivos salen
-idénticos. Hacen falta las fuentes Lato y Ubuntu Mono: sin ellas cambia el aspecto, no el contenido.
+`EOVRT_RESULTS` con la ruta de su carpeta `results/`. La C lo usa, si está, para comprobar sus tiempos.
+Si los datos no cambiaron, los archivos salen idénticos. Hacen falta las fuentes Lato y Ubuntu Mono: sin
+ellas cambia el aspecto, no el contenido.
 
 **El estilo común** está en [`scripts/estilo.py`](scripts/estilo.py): cambiarlo ahí cambia todas. Cada
 figura dibujada sale en dos versiones, clara y oscura, y GitHub muestra la que corresponde al tema del

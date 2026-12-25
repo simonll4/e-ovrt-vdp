@@ -77,7 +77,10 @@ entregado cuando se distribuyen otra vez las mismas alertas
 
 ## Cómo se ve
 
-![Fotograma con la alerta confirmada de CR-01 y cuatro llamadas numeradas](../evidencia/figuras/fig-c-alerta-confirmada-anotada.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../evidencia/figuras/fig-c-alerta-confirmada-anotada-oscuro.png">
+  <img alt="Una persona con chaleco y sin casco, marcada por el sistema; arriba, el aviso de alerta; abajo, la línea de tiempo del episodio: 4 segundos de espera, la alerta y el cierre" src="../evidencia/figuras/fig-c-alerta-confirmada-anotada.png">
+</picture>
 
 **Figura C** (Figura 4.6 del informe). Un fotograma del clip `a_p1_c04` del rodaje, a los 8,5 s, con
 la alerta ya confirmada:
@@ -87,7 +90,8 @@ la alerta ya confirmada:
 3. el casco, que quedó sobre el escritorio. En este cuadro el detector no lo marca. En otros sí, y a
    veces cae dentro de la zona donde se busca un casco puesto, pero nunca durante los 2 segundos
    seguidos que darían la falta por terminada;
-4. la línea de tiempo del episodio, desde la primera evidencia hasta la alerta.
+4. la espera: entre que se ve la falta y la alerta pasan 4 segundos. Después sigue el mismo episodio, sin
+   volver a avisar, hasta que se cierra a los 28,7 s.
 
 ---
 

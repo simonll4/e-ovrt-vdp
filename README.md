@@ -29,11 +29,14 @@ sostenga, seguimiento de cada persona y envío del aviso.
 
 El nombre es una sigla: *Experimental Open-Vocabulary Real-Time Video Detection Platform*.
 
-![Una persona con chaleco y sin casco, marcada por el sistema; arriba, el aviso de alerta; abajo, la línea de tiempo del episodio](evidencia/figuras/fig-c-alerta-confirmada-anotada.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="evidencia/figuras/fig-c-alerta-confirmada-anotada-oscuro.png">
+  <img alt="Una persona con chaleco y sin casco, marcada por el sistema; arriba, el aviso de alerta; abajo, la línea de tiempo del episodio: 4 segundos de espera, la alerta y el cierre" src="evidencia/figuras/fig-c-alerta-confirmada-anotada.png">
+</picture>
 
 Una alerta sobre un clip propio, una escena actuada: **1** el aviso, persona sin casco (`CR-01`), de
 gravedad alta (*high*); **2** la persona, que sí lleva el chaleco (*vest*); **3** el casco, que quedó
-sobre el escritorio; **4** la cuenta: avisó a los 4 segundos de empezada la falta. El 7,3 es el momento
+sobre el escritorio; **4** la espera: avisó a los 4 segundos de empezada la falta. El 7,3 es el momento
 del video. [Cómo se llega de una imagen a una alerta](plataforma/03-flujo-de-una-alerta.md). El video de
 esta escena [se pide acá](#evidencia-acceso-autorizado).
 
