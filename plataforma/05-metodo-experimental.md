@@ -2,102 +2,106 @@
 
 ## Cuatro niveles de medición
 
-| Nivel | Material | Pregunta |
+| Nivel | Con qué | Pregunta |
 |---|---|---|
-| Percepción (imágenes) | `bench_v3` | qué ve el detector sin entrenar; costo de una clase nueva |
-| Percepción por sujeto (Nivel A) | `bench_v3` + clips | estado "sin EPP" por persona; E-DIR vs E-IND |
-| Plataforma (Nivel B) | banco de clips con referencia humana | alertas contra episodios anotados |
-| Operación (EBE) | corridas en vivo | integridad del bus, latencia, throughput, calidad bajo tiempo real |
+| **Detección en imágenes** | `bench_v3`, 6.477 imágenes | ¿Qué ve el detector sin entrenar? ¿Cuánto cuesta agregar una clase? |
+| **Estado por persona** | `bench_v3` y clips | En un cuadro, ¿se sabe quién está sin casco o sin chaleco? ¿Conviene deducir la falta o pedirla? |
+| **Alerta por episodio** | 47 clips con una referencia humana | ¿Las alertas coinciden con las infracciones anotadas? |
+| **Operación en vivo** | tomas con cámara | ¿Se pierde algo? ¿Cuánto tarda? ¿Sigue alertando bien? |
 
-**Cuatro preguntas, un mismo marco.** La evaluación se organiza en cuatro niveles que
-suben de abstracción: qué ve el detector sin haber entrenado con una sola imagen de
-obra, si esa percepción alcanza para reconstruir el estado de una persona, si la
-plataforma completa —con persistencia, identidad y confirmación— produce alertas que
-coinciden con una referencia humana, y qué de todo eso sobrevive cuando la corrida
-pasa a ejecutarse en vivo, con hardware real y restricciones de tiempo real. Cada
-nivel usa material propio y responde una pregunta distinta; ningún nivel sustituye a
-los otros.
+Cada nivel usa su material y responde otra pregunta; ninguno reemplaza a los demás. Un modelo puede
+ver bien los cascos en fotos y alertar mal en video, y eso
+[pasó](../resultados/README.md#4-qué-agrega-la-plataforma-sobre-la-detección).
 
-## `bench_v3` — 6.477 imágenes, 3 fuentes independientes
+## El banco de imágenes: `bench_v3`
 
-**Tres fuentes, un mismo criterio de reporte.** El banco de percepción combina
-`bench_obra` (147 imágenes, núcleo curado con pasada visual, licencia CC BY 4.0),
-`chv` (1.330 imágenes, uso académico permitido con cita y sin redistribución —
-limitación L7) y `shel5k` (5.000 imágenes, licencia CC BY 4.0, con la clase
-`bare_head` nativa en el propio material). Cada imagen conserva la marca de a qué
-fuente pertenece, y esa marca no es un detalle administrativo: el rendimiento medido
-se reporta siempre por estrato además de agregado, porque una sola de las tres
-fuentes puede dominar el promedio y esconder cómo se comporta el detector en las
-otras dos. El banco tiene además un manifiesto con la huella (sha256) de cada
-fuente, lo que permite regenerarlo byte a byte a partir de los datos originales y
-verificar que no cambió entre una medición y la siguiente.
+Reúne tres fuentes, y cada imagen conserva la marca de cuál viene:
 
-**Cada clase se evalúa donde está anotada.** Las tres fuentes no anotan las mismas
-clases: `bench_obra` anota las cuatro, `chv` no anota `bare_head` y `shel5k` no anota
-`vest`. Ninguna alcanza sola, y por eso son tres. Cada estrato se evalúa por separado,
-contra su propia referencia, y una clase que el estrato no anota no cuenta como cero ni
-sus detecciones como falsos positivos: la referencia no puede juzgarlas. Es el criterio
-de los bancos de anotación federada, como LVIS (Gupta et al., 2019). El valor agregado
-de una clase es el promedio de los estratos que la anotan, ponderado por sus cajas de
-referencia, y el mAP50 del banco es la media simple de las cuatro clases. La
-consecuencia hay que tenerla presente al leer: el agregado de `vest` sale casi todo de
-`chv` y el de `bare_head` casi todo de `shel5k`, mientras que `bench_obra` pesa poco en
-cualquier clase. Tampoco se compara el mAP50 de un estrato con el de otro, porque
-promedian clases distintas. La procedencia y las salvedades de cada fuente están en la
-[ficha del banco](https://github.com/Pandulc/e-ovrt_datasets/blob/informe-2026/datasets/registry/bench_v3.md).
+| Fuente | Imágenes | Qué aporta | Licencia |
+|---|---|---|---|
+| [`bench_obra`](https://universe.roboflow.com/roboflow-universe-projects/construction-site-safety) | 147 | Fotos de obra. Es la única que tiene anotadas las cuatro clases | CC BY 4.0 |
+| [`chv`](https://github.com/ZijianWang-ZW/PPE_detection) | 1.330 | La mayoría de los chalecos | Uso académico con cita, sin redistribuir |
+| [`shel5k`](https://data.mendeley.com/datasets/9rcv8mm682/4) | 5.000 | La mayoría de las cabezas descubiertas | CC BY 4.0 |
 
-## Banco de clips con referencia temporal humana
+Las tres son públicas y de otros autores; cada nombre lleva a su origen. La primera tenía 196 fotos y se
+sacaron 49 que no eran de obras: se reconocieron por el nombre del archivo, y además se miró una muestra
+de 36. No alcanzó a todas. En diciembre, después de la campaña, se miraron las 147 una por una, y **en 18 no
+se ve una obra**. El banco no se modificó, porque con él se había medido todo. Sin esas fotos, el orden de los
+modelos y la conclusión son los mismos
+([qué quedó adentro](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/registry/curation_bench_obra.md#qué-quedó-adentro)).
 
-**47 clips, con procedencia declarada.** El banco temporal —el material que alimenta
-el nivel de plataforma— reúne 34 clips de un rodaje propio en obra, guionado, con
-hardware real y una referencia anotada en video, en dos pasadas, sobre CVAT, más 13
-clips de obra real no guionada tomados de internet. En conjunto suman 32 clips
-positivos y 15 negativos, con 37 episodios de referencia. Esa referencia la
-construye una persona, no un instrumento, y eso convierte su calidad en un
-resultado más de la evaluación: una revisión ciega, hecha después de anotar,
-encontró que 5 de las 7 declaraciones de episodio del lote de internet eran errores
-de anotación por sobre-declarar estados que no resultaban observables, y el banco se
-corrigió en consecuencia antes de reportar. La procedencia completa de cada clip está en
-[`../evidencia/material-de-video.md`](../evidencia/material-de-video.md).
+**Los resultados se dan por fuente y además agregados.** Con un solo promedio, la fuente más grande
+taparía a las otras dos.
 
-## Campañas por pregunta de medición
+**Cada clase se evalúa donde está anotada.** `chv` no marca cabezas descubiertas y `shel5k` no marca
+chalecos. Una clase que la fuente no anota no cuenta como cero, ni sus detecciones como errores: la
+referencia no puede juzgarlas. Es el criterio de los bancos de anotación federada, como LVIS (Gupta et
+al., 2019). El valor de una clase es el promedio de las fuentes que la anotan, según cuántas cajas
+tiene cada una, y el mAP50 es el promedio simple de las cuatro clases.
 
-**Una campaña, una combinación, un veredicto local.** Cada campaña fija una
-combinación —modelo, conjunto de prompts, granularidad y densidad de evidencia— y la
-corre bajo un protocolo con criterios de veredicto decididos antes de ver el
-resultado. Esa pre-registración es lo que permite tratar un NO-GO —una combinación
-que no cumple su criterio— como un resultado más de la evaluación, y no como un
-experimento fallido: el criterio se fijó antes de correr, así que el resultado, sea
-cual sea, confirma el protocolo. Las campañas recorren varios ejes: qué modelo
-conviene elegir, cómo conviene formular la condición de riesgo ante el detector
-(evidencia positiva más inferencia, prompt directo de ausencia, o una fusión de
-ambos —E-IND, E-DIR y E-HYB), a qué granularidad se evalúa (por escena o por
-sujeto), a qué densidad de evidencia (30 fps de referencia, y 4,29 / 2,00 / 1,15 fps
-emuladas sobre el banco — las cadencias que el camino en vivo sostuvo), qué pasa
-sobre obra real no guionada, cómo
-se comporta la distribución de alertas, y qué aporta un ajuste fino acotado —una
-jornada con protocolo propio, ejecutada en clúster, con puertas de decisión sobre
-ganancia, retención y capacidad open-vocabulary fijadas de antemano.
+De ahí salen dos cuidados al leer. El chaleco sale casi todo de `chv`, y la cabeza descubierta, casi
+toda de `shel5k`. Y el mAP50 de una fuente no se compara con el de otra, porque promedian clases
+distintas. La procedencia y las salvedades de cada una están en la
+[ficha del banco](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/registry/bench_v3.md).
 
-## Reglas de lectura
+## El banco de video: 47 clips con referencia humana
 
-**Tres reglas para no leer mal una cifra correcta.** Toda cifra citada en los
-resultados va acompañada de su material y su tamaño de muestra (`n`): un número sin
-esos dos datos no es verificable. Los escenarios del banco están desbalanceados
-entre sí, así que el reporte es siempre por escenario y por estrato, nunca sólo
-agregado (limitación L5). Y las falsas alarmas por hora se publican como lo que
-son —un conteo crudo, derivado de la exposición realmente observada— sin que
-sostengan una cota operativa (limitación L1): la exposición disponible queda lejos
-de lo que exigiría afirmar un límite horario.
+| Origen | Clips | Con infracción | Sin infracción | Episodios |
+|---|---|---|---|---|
+| **Rodaje**: actuado por los autores, con guion, en un espacio interior | 34 | 30 | 4 | 33 |
+| **Obra real**: videos de una construcción, publicados por terceros | 13 | 2 | 11 | 2 |
 
-## Licencias de los modelos
+Los dos orígenes se informan siempre por separado. Cada clip lo anotó una persona, mirando el video:
+cuándo empieza y cuándo termina cada infracción. Esa anotación también puede tener errores, y buscarlos fue parte
+del trabajo: hubo dos revisiones, en agosto y en octubre de 2026, y las dos la corrigieron.
+[Qué cambió en la referencia, y cuándo](../evidencia/material-de-video.md#qué-cambió-en-la-referencia-y-cuándo).
 
-**Dos licencias, un mismo criterio de uso.** Grounding DINO se distribuye bajo
-Apache-2.0. YOLOE se distribuye bajo AGPL-3.0 y se usó en esta evaluación como
-contraste medido, descartado con causa cuando el resultado no lo sostuvo. Los pesos
-preentrenados no se redistribuyen: cada uno se descarga desde su fuente original. Los
-checkpoints propios del ajuste fino, que no se adoptaron, están sólo en la
-[carpeta de evidencia con acceso autorizado](../README.md#evidencia-acceso-autorizado).
+**Una alerta es un acierto si sale a tiempo:** entre 4 y 10 segundos después de que empieza la falta de
+casco, o entre 7 y 20 si es de chaleco, con medio segundo de tolerancia. Si sale antes, cuenta como falsa
+alarma aunque la falta sea real: de las 7 del rodaje por escena, 3 son así.
+
+## Primero se escribe, después se mide
+
+Cada una de las 55 pruebas tiene un archivo escrito antes de correrla: qué se quiere saber, con qué
+modelo, qué datos y qué reglas, y qué se espera. Queda en git con su fecha, y el programa que las
+corre se niega a seguir si ese archivo cambió. Al terminar, una persona revisa el resultado y confirma
+el cierre. Si hubo que cambiar algo, queda como enmienda, también fechada.
+
+Eso permite tratar un «no cumplió» como un resultado y no como un fracaso. Los archivos están en
+[`experiments/evidencia/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/experiments/evidencia/README.md).
+
+**No quiere decir que siempre se midiera a ciegas.** En 27 pruebas ya se sabía qué tenía que dar, y se
+corrieron para comprobar que se repite en el equipo final. En 22 había una medición anterior; ocho de
+esas, que siguen a cada persona, repiten lo que se midió en noviembre, sobre los mismos clips, al
+[elegir el algoritmo de seguimiento](../resultados/README.md#el-algoritmo-de-seguimiento-se-cambió-con-la-campaña-en-marcha).
+En las otras cinco no la había: cuatro comprueban que los archivos y el despliegue son los declarados,
+y una, que en vivo no se pierde nada y que releer da lo mismo. Las 28 restantes son mediciones nuevas. La página de cada una dice de qué clase es.
+
+En lo posible, cada comparación cambia **una** sola cosa: el modelo, la forma de expresar la falta, la
+lectura por escena o por sujeto, la cantidad de cuadros por segundo o el material.
+
+**El trabajo tuvo dos etapas.** La de desarrollo, de julio a septiembre de 2026, sirvió para construir
+y para elegir. La campaña final, de octubre y noviembre, midió en el equipo donde se despliega la
+plataforma, y es la que vale:
+[qué cambió entre una y otra](../resultados/README.md#qué-cambió-desde-la-etapa-de-desarrollo).
+
+El ajuste fino con fotos de obra siguió su propio protocolo, con sus criterios fijados antes de medir:
+[cómo fue](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/README.md).
+
+## Cómo leer las cifras
+
+- **Cada número vale para su combinación**: ese modelo, esas palabras, esos umbrales y ese material.
+- **Se mira por origen.** Las cifras del rodaje no se mezclan con las de obra real.
+- **Las falsas alarmas se dan como cantidad.** En 14 minutos de obra real no alcanza para prometer
+  cuántas habría por hora.
+- **En vivo se cuentan tomas**, no porcentajes: son pocas.
+
+## Los modelos y sus licencias
+
+Grounding DINO se distribuye bajo Apache-2.0. YOLOE, bajo AGPL-3.0, y se usó para comparar. Los pesos
+preentrenados no se redistribuyen: cada uno se descarga de su fuente. Los modelos que salieron del
+ajuste fino, que no se adoptaron, están solo en la
+[carpeta con acceso autorizado](../README.md#evidencia-acceso-autorizado).
 
 ---
 

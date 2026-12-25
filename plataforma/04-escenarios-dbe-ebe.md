@@ -1,57 +1,56 @@
-# 4 · Dos escenarios: offline (DBE) y en vivo (EBE)
+# 4 · Dos escenarios: en diferido y en vivo
 
-## DBE — acople por archivo
+La misma plataforma se evalúa de dos maneras. El informe las llama **DBE** (*Dataset-Based
+Evaluation*, sobre archivos guardados) y **EBE** (*Environment-Based Evaluation*, en vivo con una
+cámara).
 
-En el escenario diferido (DBE) los dos planos no corren al mismo tiempo: el plano de
-medios escribe cada evento de detección en `runs/<id>/detections.jsonl`, y el plano
-de control lee ese archivo completo para evaluar los patrones. Ese archivo —el
-repositorio de artefactos de la corrida— es la fuente de verdad: permite reevaluar
-cualquier corrida más adelante con otra configuración de patrones, sin volver a
-ejecutar el detector sobre el video original. Cambiar el conjunto de prompts sí
-exige una corrida nueva del detector, porque el prompt es una entrada del plano de
-medios, no del plano de control que relee el archivo.
+## En diferido (DBE): los servicios se pasan un archivo
 
-## EBE — acople por bus
+El plano de medios escribe cada detección en `runs/<id>/detections.jsonl` y el plano de control lee
+ese archivo después. Sirve para medir: todos los cuadros se procesan, y la misma grabación se puede
+volver a evaluar con otras reglas sin pasar otra vez por el detector. Cambiar las palabras que se le
+dan al modelo, en cambio, sí exige correrlo de nuevo.
 
-En el escenario en vivo (EBE) los tres servicios corren al mismo tiempo y se acoplan
-por un bus de mensajes ZeroMQ en modo publicador/suscriptor, con serialización
-msgpack sobre el contrato `bus.envelope.v1`, que numera cada evento con un `seq`. Los
-huecos que aparecen en esa secuencia se cuentan como `bus_dropped_events` y degradan
-la corrida; nunca se silencian ni se descuentan de la medición.
+## En vivo (EBE): los servicios se hablan por un bus
 
-Un socket publicador/suscriptor pierde todo lo que se publicó antes de que el
-consumidor se suscriba, y eso fija el **orden de arranque** que impone el orquestador:
+Los tres servicios corren a la vez y se comunican por un bus de mensajes ZeroMQ. Cada mensaje lleva un
+número de orden. Si falta uno, se cuenta como evento perdido (`bus_dropped_events`) y la corrida queda
+marcada: una pérdida nunca pasa en silencio.
 
-1. **Plano de control.** Arranca primero y queda suscripto a las detecciones antes de
-   que el plano de medios empiece a emitir.
-2. **Distribución.** Arranca segunda porque necesita la identificación de la corrida
-   de control.
-3. **Plano de medios.** Se dispara al final.
+En este tipo de bus, quien se conecta tarde se pierde lo que ya se dijo. Por eso la consola arranca
+los servicios en este orden:
 
-La no pérdida de alertas no depende de ese orden: la garantiza el publicador del canal
-de alertas, que espera la suscripción del distribuidor antes de emitir. Es lo que
-numeran ①②③ en la figura de vista de procesos.
+1. **Plano de control**, que queda escuchando las detecciones antes de que alguien las emita.
+2. **Distribución**, que necesita saber de qué corrida de control va a recibir alertas.
+3. **Plano de medios**, al final.
 
-## Hardware real
+Que no se pierda ninguna alerta no depende de ese orden: el plano de control espera a que la
+distribución esté suscripta antes de emitir la primera.
 
-La plataforma se probó con dos tipos de fuente de video: una cámara OAK-D Pro PoE,
-con IP fija y el SDK DepthAI —que admite además una preselección liviana de personas
-hecha on-device, opcional y apagada por defecto— y cámaras RTSP genéricas. La consola
-web puede grabar el video en vivo y recortar clips a partir de él.
+## Las cámaras
 
-## Cómo se cita el tiempo (sin sumar percentiles)
+La plataforma se probó con una cámara OAK-D Pro PoE, conectada por red y manejada con el SDK DepthAI,
+y con una cámara IP común, por RTSP. La OAK-D admite además un filtro previo de personas que corre
+dentro de la cámara: es opcional y viene apagado. La consola puede grabar el video en vivo y recortar
+clips.
 
-| Tramo | Qué mide |
-|---|---|
-| `capture_to_host` | fotón → dequeue en el host |
-| G2A | dequeue → alerta, por frame |
-| `t_alert-system` | inicio anotado del episodio → alerta; dominado por la persistencia deliberada (4–7 s) |
-| `t_alert-notification` | bus de alertas → PUBACK MQTT |
+En vivo no siempre se llega a analizar todo. Si el detector es más lento que la cámara, se descarta
+el cuadro más viejo para no acumular atraso, y los descartes se cuentan.
 
-Cada tramo tiene reloj, responsable y cifra propios, y no se suman percentiles entre
-tramos: un p95 de captura y un p95 de notificación no se encadenan en un solo número.
-Las cifras, siempre acompañadas del tamaño de muestra `n` que las respalda, están en
-[`resultados/`](../resultados/README.md).
+## Cómo se mide el tiempo
+
+| Tramo | Desde | Hasta |
+|---|---|---|
+| De la cámara al equipo (`capture_to_host`) | la cámara toma el cuadro | el detector lo recibe |
+| Latencia por cuadro (G2A) | el detector recibe el cuadro | termina de analizarlo |
+| Demora de la alerta (`t_alert-system`) | empieza el episodio, según la referencia | se confirma la alerta |
+| Entrega del aviso (`t_alert-notification`) | se publica la alerta confirmada | el servidor MQTT confirma que la recibió |
+
+La demora de la alerta es de varios segundos a propósito: la regla exige que la falta dure 4 segundos si
+es de casco, o 7 si es de chaleco. Los otros tramos se miden en milésimas.
+
+**Los tramos no se suman.** Cada uno tiene su reloj, y el p95 de uno más el p95 de otro no dan el p95
+del total. Las cifras están en [¿Funciona en vivo?](../resultados/README.md#5-funciona-en-vivo).
 
 ---
 

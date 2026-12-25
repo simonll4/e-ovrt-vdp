@@ -1,44 +1,68 @@
-# Verificación: las suites de los cinco repositorios
+# Las pruebas de código de los cinco repositorios
 
-Corridas el **2026-10-02** en el entorno de desarrollo, una después de la otra, con los
-comandos exactos de abajo y sobre el commit que lleva el tag `informe-2026` de cada
-repositorio: la versión que cita el informe. Lo que se informa es la última línea de cada
-suite, tal como salió.
+Cada repositorio trae pruebas automáticas: programas cortos que comprueban que el código hace lo que
+tiene que hacer. **Comprueban el software, no los resultados**: qué tan bien detecta la plataforma está en
+[resultados](../resultados/README.md).
 
-| Repositorio o módulo | Commit (`informe-2026`) | Comando | Resultado |
-|---|---|---|---|
-| e-ovrt_datasets | `9a9fb842` | `python3 -m pytest datasets/tests/ -q` | `431 passed in 1.70s` |
-| e-ovrt_media-plane | `7fabbc9` | `.venv/bin/python -m pytest -q` | `665 passed, 5 skipped, 2 warnings in 41.47s` |
-| e-ovrt_control-plane | `a0f9f89` | `.venv/bin/python -m pytest tests/ -q --ignore=tests/labs` | `312 passed, 2 warnings in 6.68s` |
-| e-ovrt_alert-distribution | `eccd202` | `.venv/bin/python -m pytest -q` | `133 passed, 1 deselected, 1 warning in 4.06s` |
-| e-ovrt_experimental-setup · runner | `01b0dda` | `.venv/bin/python -m pytest tests/ -q` | `88 passed in 1.56s` |
-| e-ovrt_experimental-setup · fine-tuning | `01b0dda` | `.venv/bin/python -m pytest finetuning/tests/ -q` | `46 passed in 1.82s` |
-| webconsole · backend (BFF) | `01b0dda` | `cd webconsole/backend && ../../.venv/bin/python -m pytest -q` | `934 passed in 153.96s` |
-| webconsole · frontend | `01b0dda` | `cd webconsole/frontend && npm test` | `Test Files 76 passed (76)` · `Tests 541 passed (541)` |
-| **Total** | | | **3.150 pruebas pasadas · 0 fallidas** |
+## La última vez que se corrieron
 
-Los 5 casos saltados de media-plane y el caso deseleccionado de alert-distribution —la
-integración MQTT real, que exige un broker vivo— no entran en el total de pasadas.
+El **25 de diciembre de 2026**, sobre la rama `main` con los cambios de ese día en documentación y pruebas, en la
+PC de desarrollo. Se copia la última línea de cada una, tal como salió.
 
-## La falla que se arregló antes de congelar
+| Repositorio o módulo | Comando | Resultado |
+|---|---|---|
+| e-ovrt_datasets | `python3 -m pytest datasets/tests/ -q` | `449 passed` |
+| e-ovrt_media-plane | `.venv/bin/python -m pytest -q` | `675 passed, 5 skipped` |
+| e-ovrt_control-plane | `.venv/bin/python -m pytest -q` | `364 passed` |
+| e-ovrt_alert-distribution | `.venv/bin/python -m pytest -q` | `133 passed, 1 deselected` |
+| e-ovrt_experimental-setup · experimentos y resultados | `.venv/bin/python -m pytest tests/ -q` | `199 passed` |
+| e-ovrt_experimental-setup · ajuste fino | `.venv/bin/python -m pytest finetuning/tests/ -q` | `46 passed` |
+| e-ovrt_experimental-setup · consola, servidor | `cd webconsole/backend && ../../.venv/bin/python -m pytest -q` | `1253 passed` |
+| e-ovrt_experimental-setup · consola, pantallas | `cd webconsole/frontend && npm test` | `Test Files 100 passed (100)` · `Tests 758 passed (758)` |
+| **Total** | | **3.877 pasaron · 0 fallaron** |
 
-La primera corrida del día dio una falla en el BFF:
-`tests/test_experiment_history.py::test_missing_alert_file_is_not_zero_alerts`, con
-`assert 502 == 404`. No era un error del BFF sino de la prueba, que dependía del entorno: al
-faltar la copia consolidada de las alertas de un experimento histórico, el BFF las consulta
-en vivo al plano de control, y la prueba no inyectaba uno falso. Pasaba sólo si había un plano
-de control escuchando en `localhost:8081`; si no, la conexión vencía y la respuesta era 502.
+Cómo se instala cada uno: [los repositorios](../repositorios/README.md).
 
-El arreglo (`01b0dda`, sólo pruebas) la hace hermética con el plano de control falso que ya
-usan las demás, y suma la prueba del otro camino: con el plano de control caído la respuesta
-es 502. En los dos casos, nunca una lista vacía de alertas.
+**Para no llevarse una sorpresa:**
 
-La falla que había registrado la corrida del 2026-08-25, en el proxy de streaming del BFF,
-no volvió a aparecer.
+- De las 5 que se saltean en el plano de medios, cuatro piden una cámara OAK-D conectada y la otra no
+  corresponde a esa instalación. La que queda afuera en la distribución pide un servidor de mensajes MQTT
+  prendido.
+- En un clon recién bajado tampoco falla ninguna, pero algunas se saltean porque necesitan algo que no se
+  publica: 8 en `e-ovrt_datasets`, 2 en las de experimentos y resultados, y unas 25 en el servidor de la
+  consola. Por eso el total da menos.
+- Cada tanto, las del plano de control se cortan a la mitad por un aborto de la biblioteca de mensajería,
+  ZeroMQ, en una prueba de carga. Se vuelven a correr.
 
-## Este repositorio
+## Con la versión de octubre
 
-Las reglas de contenido de este repositorio se verifican con
-`python3 herramientas/verificar.py` (cero violaciones) y su guardián tiene sus propias pruebas:
-`python3 -m pytest herramientas/tests -q`. Las reglas están en
-[`CONTRIBUTING.md`](../CONTRIBUTING.md).
+El **2 de octubre de 2026** se corrieron sobre el commit que lleva el tag `informe-2026` de cada
+repositorio, antes de la campaña final:
+
+| Repositorio o módulo | Commit | Resultado |
+|---|---|---|
+| e-ovrt_datasets | `9a9fb842` | `431 passed in 1.70s` |
+| e-ovrt_media-plane | `7fabbc9` | `665 passed, 5 skipped, 2 warnings in 41.47s` |
+| e-ovrt_control-plane | `a0f9f89` | `312 passed, 2 warnings in 6.68s` |
+| e-ovrt_alert-distribution | `eccd202` | `133 passed, 1 deselected, 1 warning in 4.06s` |
+| e-ovrt_experimental-setup · experimentos y resultados | `01b0dda` | `88 passed in 1.56s` |
+| e-ovrt_experimental-setup · ajuste fino | `01b0dda` | `46 passed in 1.82s` |
+| e-ovrt_experimental-setup · consola, servidor | `01b0dda` | `934 passed in 153.96s` |
+| e-ovrt_experimental-setup · consola, pantallas | `01b0dda` | `Test Files 76 passed (76)` · `Tests 541 passed (541)` |
+| **Total** | | **3.150 pasaron · 0 fallaron** |
+
+Ese día, la primera corrida había dado una falla en el servidor de la consola. El error estaba en la
+prueba, no en el código: pasaba solo si había un plano de control prendido en la misma máquina. Se arregló
+en `01b0dda`, el mismo commit que lleva el tag.
+
+## Las reglas de este repositorio
+
+Que no haya enlaces rotos, cifras sin fuente ni referencias a documentos que un lector no puede abrir
+también se verifica con un programa: `python3 herramientas/verificar.py` tiene que terminar en
+`OK: 0 violaciones`. Sus propias pruebas se corren con `python3 -m pytest herramientas/tests -q`, y las
+reglas están en [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+
+---
+
+[← Mapa de artefactos](mapa-de-artefactos.md) · [Inicio](../README.md) ·
+[Material de video →](material-de-video.md)

@@ -4,8 +4,9 @@
 Reglas (ver CONTRIBUTING.md):
   (a) ningún patrón de referencia interna en los .md;
   (b) todo enlace relativo resuelve a un archivo/carpeta del repo;
-  (c) toda fila con cifra en resultados/README.md enlaza a results/ o finetuning/;
-  (d) toda imagen referenciada existe, en sintaxis markdown o en <img src>/<source srcset>.
+  (c) toda fila con cifra en las páginas de resultados/ enlaza a results/ o finetuning/;
+  (d) toda imagen referenciada existe, en sintaxis markdown o en <img src>/<source srcset>;
+  (e) toda ancla (archivo.md#apartado, #apartado) corresponde a un título de ese archivo.
 Uso: python3 herramientas/verificar.py [--raiz DIR] [--json]
 """
 from __future__ import annotations
@@ -111,11 +112,54 @@ def revisar_imagenes(raiz: Path) -> list[dict]:
     return _revisar_destinos(raiz, IMAGEN, "(d)") + _revisar_destinos(raiz, IMAGEN_HTML, "(d)")
 
 
+TITULO = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
+
+
+def _ancla(titulo: str) -> str:
+    """El ancla que arma GitHub: minúsculas, sin puntuación y con guiones en lugar de espacios."""
+    texto = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", titulo)  # de un enlace queda el texto
+    texto = re.sub(r"<[^>]+>|[`*]", "", texto)
+    return re.sub(r"[^\w\- ]", "", texto.strip().lower()).replace(" ", "-")
+
+
+def anclas(archivo: Path) -> set[str]:
+    out: set[str] = set()
+    repetidas: dict[str, int] = {}
+    en_codigo = False
+    for linea in archivo.read_text(encoding="utf-8").splitlines():
+        if linea.lstrip().startswith(("```", "~~~")):
+            en_codigo = not en_codigo
+            continue
+        titulo = None if en_codigo else TITULO.match(linea)
+        if titulo:
+            base = _ancla(titulo.group(1))
+            n = repetidas.get(base, 0)
+            repetidas[base] = n + 1
+            out.add(f"{base}-{n}" if n else base)
+    return out
+
+
+def revisar_anclas(raiz: Path) -> list[dict]:
+    violaciones = []
+    for archivo in archivos_md(raiz):
+        for n, linea in enumerate(archivo.read_text(encoding="utf-8").splitlines(), start=1):
+            for destino in ENLACE.findall(linea):
+                if destino.startswith(_EXTERNO) or "#" not in destino:
+                    continue
+                ruta, ancla = destino.split("#", 1)
+                otro = archivo.parent / ruta if ruta else archivo
+                if otro.suffix != ".md" or not otro.is_file():
+                    continue
+                if ancla not in anclas(otro):
+                    violaciones.append(_violacion(raiz, archivo, n, f"(e) apartado inexistente: {destino}", linea))
+    return violaciones
+
+
 CIFRA = re.compile(r"\d+,\d+|\bp95\b|\bn\s*=\s*\d")
 ENLACE_FUENTE = re.compile(
     r"https://github\.com/simonll4/e-ovrt_experimental-setup/blob/[^/\s)]+/(results|finetuning)/"
 )
-ARCHIVO_CIFRAS = Path("resultados/README.md")
+CARPETA_CIFRAS = "resultados"
 _SEPARADOR = re.compile(r"^\|\s*[-:]")
 
 
@@ -127,21 +171,22 @@ def _es_encabezado(lineas: list[str], i: int) -> bool:
 
 
 def revisar_cifras(raiz: Path) -> list[dict]:
-    archivo = raiz / ARCHIVO_CIFRAS
-    if not archivo.exists():
-        return []
-    lineas = archivo.read_text(encoding="utf-8").splitlines()
     violaciones = []
-    for i, linea in enumerate(lineas):
-        if not linea.lstrip().startswith("|") or _SEPARADOR.match(linea) or _es_encabezado(lineas, i):
+    for archivo in archivos_md(raiz):
+        if archivo.relative_to(raiz).parts[0] != CARPETA_CIFRAS:
             continue
-        if CIFRA.search(linea) and not ENLACE_FUENTE.search(linea):
-            violaciones.append(_violacion(raiz, archivo, i + 1, "(c) fila con cifra sin enlace a results/ o finetuning/", linea))
+        lineas = archivo.read_text(encoding="utf-8").splitlines()
+        for i, linea in enumerate(lineas):
+            if not linea.lstrip().startswith("|") or _SEPARADOR.match(linea) or _es_encabezado(lineas, i):
+                continue
+            if CIFRA.search(linea) and not ENLACE_FUENTE.search(linea):
+                violaciones.append(_violacion(raiz, archivo, i + 1, "(c) fila con cifra sin enlace a results/ o finetuning/", linea))
     return violaciones
 
 
 def revisar_todo(raiz: Path) -> list[dict]:
-    return revisar_patrones(raiz) + revisar_enlaces(raiz) + revisar_cifras(raiz) + revisar_imagenes(raiz)
+    return (revisar_patrones(raiz) + revisar_enlaces(raiz) + revisar_cifras(raiz) + revisar_imagenes(raiz)
+            + revisar_anclas(raiz))
 
 
 def main(argv: list[str] | None = None) -> int:

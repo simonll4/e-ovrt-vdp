@@ -1,72 +1,93 @@
-# 3 · De una detección a una alerta notificada
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../evidencia/figuras/fig-e-maquina-de-estados-oscuro.svg">
-  <img alt="Máquina de estados del patrón: inactive, candidate, confirmed (se emite la alerta), sustained y resolved, con una franja de tiempo de un episodio" src="../evidencia/figuras/fig-e-maquina-de-estados.svg">
-</picture>
-
-**Figura E** (Figura 4.3 del informe). La máquina de cinco estados del motor de patrones y,
-abajo, un episodio en el tiempo, como esquema sin escala. Si la condición ya se cumple con
-el primer evento, el motor salta directo a `confirmed`, tanto al arrancar como al reabrir un
-episodio desde `resolved`.
+# 3 · De una detección a una alerta
 
 ## Los pasos
 
-**Detección por cuadro.** Todo empieza con un evento `media.detection.v1` que el plano
-de medios emite en cada cuadro de video: cajas delimitadoras de `person`, `helmet` y
-`vest` y, cuando el patrón lo requiere, de `bare_head`. Es la única salida perceptiva
-del detector; todavía no hay en ella ninguna noción de riesgo.
+**1. Se detecta, cuadro por cuadro.** El plano de medios publica una caja por cada persona, casco y
+chaleco que encuentra, con su confianza. Es lo único que dice el detector: todavía no hay ninguna
+noción de riesgo.
 
-**Evidencia por sujeto.** La condición no se evalúa sobre el cuadro entero, sino
-persona por persona. Eso exige una identidad que sobreviva entre cuadros — el
-`track_id` — y esa identidad la agrega el plano de control, como un decorador de la
-fuente de detecciones: el contrato de percepción no cambia, sea la corrida offline o
-en vivo. La plataforma mide la misma condición en dos granularidades: por escena (una
-condición por cuadro, sin distinguir sujetos) y por sujeto (una condición por
-persona).
+**2. Se ve qué le falta a cada persona.** En cada cuadro, el plano de control busca un casco en la
+parte alta de cada persona y un chaleco en su torso. Si no lo encuentra, anota una falta. Por eso un
+casco que el detector no ve cuenta igual que uno que no está, y ahí nace la mayoría de las
+[falsas alarmas en obra real](../resultados/README.md#6-qué-pasa-en-obra-real).
 
-**Cómo se formula la condición.** Hay dos maneras de pedirle al detector que exprese
-"falta el EPP". La evidencia positiva más inferencia (E-IND) le pide que declare lo
-que ve — hay una persona y no hay casco asociado a ella — y deja que el plano de
-control derive la ausencia. Los prompts directos de ausencia (E-DIR) le piden
-directamente algo como "bare head". La plataforma admite las dos formulaciones y
-también una fusión de ambas (E-HYB); cuál rinde mejor en cada nivel se documenta en
-[`resultados/`](../resultados/README.md), no en esta descripción.
+Hay otra forma: pedirle al modelo la infracción misma, «persona sin casco». Se probaron las dos, y
+también sumarlas ([qué dio](../resultados/README.md#3-cómo-conviene-expresar-la-infracción)). En el
+informe se llaman E-IND, E-DIR y E-HYB.
 
-**Persistencia y confirmación.** Ninguna evidencia aislada se convierte en alerta.
-Cada patrón de riesgo recorre una máquina de **cinco estados** — inactivo, candidato,
-confirmado, sostenido y resuelto —: una primera evidencia abre el estado candidato, y
-sólo si la condición se sostiene durante la ventana de confirmación declarada
-(`confirm_after_ms`, **4.000 ms para CR-01** y **7.000 ms para CR-02**) el patrón pasa
-a confirmado, momento en el que se registra la alerta. Mientras la condición sigue
-presente el patrón queda sostenido, sin producir una alerta nueva por cada cuadro
-positivo; cuando la evidencia deja de sostenerse y se cumple la ventana de
-resolución, el patrón se resuelve. Advertencia de lectura: la máquina tiene cinco
-estados, y la reapertura de un episodio va del estado resuelto de vuelta a
-candidato, nunca a inactivo — inactivo es sólo el punto de partida, no un destino de
-retorno.
+**3. Se lleva la cuenta del tiempo.** Hay dos lecturas de la misma regla, y cada corrida declara cuál
+usa:
 
-**Alerta confirmada y distribución.** Sólo la confirmación del patrón produce una
-alerta. Esa alerta viaja por el bus de alertas, en el puerto `:5558`, hacia el módulo
-de distribución, que la entrega por MQTT QoS 1 con dos resguardos frente a una
-re-entrega: una clave de idempotencia sobre (`notification_id`, canal) y el
-`alert_id` determinístico que el plano de control asigna (UUID5 sobre corrida y
-sujeto), que la distribución usa para no duplicar. Advertencia
-de lectura: la distribución funciona en línea, de forma continua con el resto de la
-cadena — no es un lote que se procesa después.
+- **Por escena**, una sola cuenta para todo el cuadro. Alcanza cuando hay una persona.
+- **Por sujeto**, una cuenta para cada persona. Para eso hay que saber que la de este cuadro es la
+  misma del anterior, y de eso se ocupa un algoritmo de seguimiento, BoT-SORT. Lo agrega el plano de
+  control: el detector y sus datos no cambian.
 
-## Qué se ve
+**4. Se confirma.** Un cuadro suelto nunca alcanza. La falta de casco se confirma a los **4 segundos**
+y la de chaleco, a los **7**. En ese momento sale la alerta, una sola vez: mientras la falta siga, no
+se repite.
+
+Si en el medio el detector ve el casco un instante, la cuenta no vuelve a cero. Para darlo por puesto
+tiene que verlo 2 segundos seguidos, o 3 si es el chaleco. Ahí el episodio se cierra, y si la falta
+vuelve empieza otro. Eso absorbe los parpadeos del detector, pero también explica muchas falsas
+alarmas: un casco puesto que se ve de a ratos no alcanza a cortar la cuenta. Y hace que una misma falta pueda
+tener más de una alerta, si el detector cree ver el casco unos segundos y después lo pierde: en los clips del
+rodaje se repitieron 8.
+
+**5. Se avisa.** La alerta pasa al servicio de distribución, que la publica en el momento. La excepción:
+si en los últimos 30 segundos ya avisó la misma falta en la misma cámara, la anota y no la envía, para
+no llenar de mensajes a quien los recibe. Por eso puede haber más alertas que avisos.
+
+## Los estados de una falta
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../evidencia/figuras/fig-e-maquina-de-estados-oscuro.svg">
+  <img alt="Los cinco estados de una falta: en regla; confirmando, mientras corre la cuenta; alerta, cuando se sostiene 4 segundos sin casco o 7 sin chaleco; sigue la alerta, sin volver a avisar; y resuelta. Abajo, un episodio en el tiempo" src="../evidencia/figuras/fig-e-maquina-de-estados.svg">
+</picture>
+
+**Figura E.** Los cinco estados por los que pasa una falta y, abajo, un episodio en el tiempo, como
+esquema sin escala. Una falta que se corrige antes de tiempo se resuelve sin avisar. Una que vuelve es otro
+episodio, con otra alerta. Los nombres chicos son los del código. La pantalla de demostración usa los grandes,
+con una diferencia: mientras la alerta sigue abierta dice «alerta» y, cuando el casco o el chaleco vuelve a
+verse, «resolviendo». El informe los llama inactivo, candidato, confirmado, sostenido y resuelto (Figura 4.3).
+
+## Dónde termina la alerta
+
+El aviso sale por **MQTT**, un protocolo de mensajería: un programa publica en un canal de un
+servidor intermediario, el *broker*, y el servidor se lo pasa a quien esté suscripto. La falta de
+casco va al canal `eovrt/alerts/high` y la de chaleco, a `eovrt/alerts/medium`.
+
+El mensaje es un texto con formato (JSON), sin fotos ni video. Dice qué pasó y con qué gravedad
+(`condition_id`, `severity`), en qué cámara o video (`source_id`), sobre qué persona o escena
+(`subject_key`), en qué momento (`media_timestamp_ms` y, en vivo, `confirmed_wall_ms`), un resumen
+corto (`summary_text`) y de qué corrida salió.
+
+Está escrito para otro programa, no para leerlo directo. Un resumen, por ejemplo, es
+`[high] CR-01 confirmada en camara-1 (sujeto CR-01:camara-1)`. Quiere decir: gravedad alta, persona sin
+casco, en la cámara 1. Traducirlo para quien lo recibe le toca a la aplicación que se conecte.
+
+**Ahí termina.** Un celular, una sirena o una pantalla de avisos pueden suscribirse al canal, pero el
+proyecto no los incluye. Para comprobar la entrega, la consola sí se suscribe en sus pantallas de
+demostración y muestra [el mensaje tal como llegó](../evidencia/consola/README.md#el-aviso-tal-como-llega).
+
+«Entregado» quiere decir que el servidor lo recibió, no que alguien lo leyó. Si no responde, hay tres
+intentos, separados por medio segundo. Un registro en disco evita volver a publicar un aviso ya
+entregado cuando se distribuyen otra vez las mismas alertas
+([el detalle](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/README.md#dónde-termina-una-alerta)).
+
+## Cómo se ve
 
 ![Fotograma con la alerta confirmada de CR-01 y cuatro llamadas numeradas](../evidencia/figuras/fig-c-alerta-confirmada-anotada.png)
 
-**Figura C** (Figura 4.6 del informe). Un fotograma del clip `a_p1_c04` del rodaje propio,
-a t = 8,5 s, con la alerta ya confirmada —el patrón está en estado sostenido—:
+**Figura C** (Figura 4.6 del informe). Un fotograma del clip `a_p1_c04` del rodaje, a los 8,5 s, con
+la alerta ya confirmada:
 
-1. el aviso de la alerta de CR-01, de severidad alta, confirmada a los 7,3 s;
-2. la persona, sobre la que se evalúa la condición: lleva chaleco y no lleva casco;
-3. un casco sobre el escritorio, en cuadro pero fuera del sujeto: no suprime la alerta,
-   porque la condición se evalúa sobre la persona;
-4. la línea de tiempo del episodio, de la primera evidencia a la ALERTA.
+1. el aviso: persona sin casco, gravedad alta, confirmada a los 7,3 s;
+2. la persona, sobre la que se mira la falta: lleva chaleco y no lleva casco;
+3. el casco, que quedó sobre el escritorio. En este cuadro el detector no lo marca. En otros sí, y a
+   veces cae dentro de la zona donde se busca un casco puesto, pero nunca durante los 2 segundos
+   seguidos que darían la falta por terminada;
+4. la línea de tiempo del episodio, desde la primera evidencia hasta la alerta.
 
 ---
 

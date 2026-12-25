@@ -1,69 +1,116 @@
-# Material de video: qué se usó y dónde está
+# Los videos: de dónde sale cada uno y cómo se anotaron
 
-El banco temporal reúne **47 clips de dos orígenes**, y la distinción importa para leer los
-resultados: el rodaje es material guionado y el lote de internet es obra real no guionada,
-así que los dos estratos se reportan siempre por separado, nunca sólo agregados.
+Las alertas se midieron sobre **47 clips de dos orígenes**. La diferencia importa: unos son escenas
+actuadas y los otros, obra real. Por eso los resultados se dan siempre por separado.
 
-Ningún video se publica en este repositorio. Su referencia temporal humana, sus anotaciones
-y todas las métricas medidas sobre ellos sí están en GitHub, para los 47 clips.
-
-| Origen | Clips | Dónde está el video |
-|---|---|---|
-| Rodaje propio | 34 | en la [carpeta de evidencia con acceso autorizado](mapa-de-artefactos.md#4-evidencia-con-acceso-autorizado) |
-| Lote de internet (@HospitalConstruction) | 13 | en su fuente original: no se redistribuye |
-
-## Rodaje propio (34 clips)
-
-Obra real, bloque guionado, con hardware real: una cámara OAK-D Pro PoE y una cámara IP
-RTSP, grabadas y recortadas desde la consola. Las personas que aparecen en cuadro son los
-integrantes del proyecto, actuando según un guion. La referencia temporal humana se anotó
-en CVAT en dos pasadas: 34 clips, 34 episodios evaluables. Sus métricas están en
-[`results/clip_bench/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/informe-2026/results/clip_bench/index.md),
-y los fotogramas de la figura C salen de este rodaje.
-
-Cada clip de la carpeta con acceso autorizado se verifica contra el SHA-256 que el
-[manifiesto del banco temporal](https://github.com/Pandulc/e-ovrt_datasets/blob/informe-2026/datasets/processed/clip_bench/manifest.yaml)
-registra para ese clip; el manifiesto, a su vez, tiene su huella congelada en el
-[mapa de artefactos](mapa-de-artefactos.md#1-materiales-congelados-y-su-huella).
-
-## Lote de internet (13 clips)
-
-Obra real **no guionada**, diurna en su mayoría —tres clips nocturnos: uno positivo,
-`v04_c01`, y dos negativos, `v04_c02` y `v04_c03`—, con un clip largo de *soak*
-(0,1027 h, `v06_c01`) para el control de falsos positivos.
-
-Los 13 clips son recortes de 10 videos que el canal de YouTube
-[@HospitalConstruction](https://www.youtube.com/@HospitalConstruction) publicó en su serie
-de seguimiento de la construcción de un hospital. Todos están reunidos en la lista de
-reproducción [*"Raw" construction videos*](https://www.youtube.com/playlist?list=PLVG3-xIaXtKzAC9JJnZJUY4aBCg0BNPKV),
-la misma que cita el informe (Anexo F). Se usaron las subidas de *footage* a velocidad
-original, no los *time-lapse* de la serie.
-
-Sobre ese material rige la licencia estándar de YouTube, no Creative Commons, y que un video
-sea públicamente visible no acredita autorización para redistribuirlo. Por eso el proyecto
-declaró un uso académico y evaluativo, con cita y **sin redistribución**: los clips no están
-en este repositorio ni en la carpeta de evidencia, y quien quiera verlos va a la lista de
-reproducción. Su ausencia no le quita verificabilidad a ninguna cifra.
-
-| Clip | Escenario | Clip | Escenario |
+| Origen | Clips | Qué hay que avisar | Dónde está el video |
 |---|---|---|---|
-| `v01_c01` | P5 | `v04_c03` | P5 |
-| `v01_c02` | P1 | `v05_c01` | P5 |
-| `v02_c01` | P5 | `v06_c01` | P5 |
-| `v03_c01` | P5 | `v07_c01` | P5 |
-| `v03_c02` | P5 | `v09_c01` | P5 |
-| `v04_c01` | P1 | `v10_c01` | P5 |
-| `v04_c02` | P5 | | |
+| **Rodaje propio** | 34 | 33 infracciones, en 30 clips. En los otros 4 no pasa nada | En la [carpeta con acceso autorizado](mapa-de-artefactos.md#4-evidencia-con-acceso-autorizado) |
+| **Obra real**, de internet | 13 | 2 infracciones, en 2 clips. En los otros 11 no hay nada que avisar | En su fuente original: no se redistribuye |
 
-El escenario es el guion previsto para el clip: **P5**, cumplimiento total (negativo);
-**P1**, una infracción registrada. `v08_c01` se relevó pero quedó **excluido del banco con
-causa**.
+Este repositorio no publica ningún video. Lo que se anotó sobre ellos sí es público, para los 47:
+[la referencia y las anotaciones de cada clip](https://github.com/Pandulc/e-ovrt_datasets/tree/main/datasets/processed/clip_bench).
+
+## El rodaje propio: 34 clips
+
+**No es una obra.** Se filmó en una jornada, el 25 de julio de 2026, en una sala que una empresa de
+Córdoba le prestó al equipo. Los que aparecen son los autores, que actúan siguiendo un guion, con
+casco y chalecos de seguridad reales. Casi siempre hay una sola persona en cuadro. Se usaron dos
+cámaras, una OAK-D Pro PoE y una cámara IP, y se grabó y recortó desde la consola. Son casi 18
+minutos en total.
+
+El número que sigue a la `p` en el nombre del clip dice qué guion es:
+
+| Guion | Qué pasa | Clips |
+|---|---|---|
+| `p1` | La persona se queda sin casco | 11 |
+| `p2` | Se queda sin chaleco | 5 |
+| `p3` | Se saca el casco unos 3 segundos, menos de lo que pide la regla: no tiene que haber alerta | 2 |
+| `p4` | Se vuelve a poner el casco y sigue en cuadro: la alerta tiene que cerrarse | 2 |
+| `p5` | Lleva todo puesto: no tiene que haber alerta | 2 |
+| `p6` | Se queda sin casco y sin chaleco | 2 |
+| `p7` | Hay más de una persona, y una está sin casco. En algunos clips se cruzan | 4 |
+| `p8` | Sin casco, sale de cuadro y vuelve a entrar: son dos infracciones | 1 |
+| `p9` | Algo que se confunde con un casco puesto: un gorro, una gorra o el casco en la mano | 5 |
+
+**Cómo verlos.** Se piden desde la [carpeta con acceso autorizado](../README.md#evidencia-acceso-autorizado),
+y los autores aprueban cada pedido. Cada clip se comprueba contra la huella que registra el
+[manifiesto](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/processed/clip_bench/manifest.yaml).
+
+## Obra real: 13 clips de internet
+
+Son recortes de 9 videos que el canal de YouTube
+[@HospitalConstruction](https://www.youtube.com/@HospitalConstruction) publicó sobre la construcción
+de un hospital. Están reunidos en la lista
+[*"Raw" construction videos*](https://www.youtube.com/playlist?list=PLVG3-xIaXtKzAC9JJnZJUY4aBCg0BNPKV),
+la misma que cita el informe (Anexo F). Nadie actuó para el proyecto. Suman 15 minutos.
+
+| Clip | Dura | Qué hay | Clip | Dura | Qué hay |
+|---|---|---|---|---|---|
+| `v01_c01` | 0:37 | nada que avisar | `v04_c03` | 0:32 | nada que avisar · de noche |
+| `v01_c02` | 0:33 | **una persona sin casco** | `v05_c01` | 1:19 | nada que avisar |
+| `v02_c01` | 0:49 | nada que avisar | `v06_c01` | 6:10 | nada que avisar · el más largo |
+| `v03_c01` | 0:22 | nada que avisar | `v07_c01` | 0:27 | nada que avisar |
+| `v03_c02` | 1:45 | nada que avisar | `v09_c01` | 0:45 | nada que avisar |
+| `v04_c01` | 0:19 | **una persona sin casco** · de noche | `v10_c01` | 0:59 | nada que avisar |
+| `v04_c02` | 0:28 | nada que avisar · de noche | | | |
+
+**Por qué no se comparten.** Rige la licencia estándar de YouTube, no Creative Commons, y que un video
+se pueda ver no autoriza a redistribuirlo. El proyecto declaró un uso académico y evaluativo, con cita
+y **sin redistribución**. Quien quiera verlos va a la lista de reproducción. Un decimocuarto clip,
+`v08_c01`, de un décimo video, se preparó y quedó afuera sin anotar, con su motivo registrado.
 
 ## Cómo se anotó la referencia
 
-Nivel B: episodios (inicio y fin) de CR-01 y CR-02 por clip, con bordes adjudicados por
-oclusión en 6 clips (limitación L3) y sin doble anotación (limitación L2). Una revisión ciega
-posterior del lote de internet encontró que 5 de las 7 declaraciones de episodio eran errores
-de anotación por sobre-declarar estados que no resultaban observables, y dejó 2 episodios
-evaluables y 11 clips negativos. Ese resultado está en
-[`results/clip_bench/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/informe-2026/results/clip_bench/index.md).
+Un detector propuso las primeras cajas, y **una persona corrigió el video en CVAT**, una herramienta de
+anotación: dónde está cada uno, si lleva el casco y si lleva el chaleco. Con eso se calcula cuándo
+empieza y termina cada infracción. Las reglas están en el
+[protocolo de anotación](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets-videos/docs/etiquetado-cvat.md). Las primeras cajas las propuso Grounding DINO base, y no el modelo del
+perfil operativo, para no medirlo contra sí mismo. Base también se evalúa, como perfil de contraste.
+
+Tres cosas que conviene saber:
+
+- **Cada clip lo anotó una sola persona, integrante del equipo.** La anotación se repartió entre los
+  autores del proyecto, los mismos que actúan en el rodaje. No hay una segunda anotación independiente ni un
+  coeficiente de acuerdo. La ficha de los clips de obra real dice quién anotó cada uno; la de los del rodaje,
+  no.
+- **En 8 clips del rodaje la persona queda tapada unos segundos** en medio de la infracción. Ahí se
+  decidió, con firma y motivo, que la falta seguía. Los bordes de esos episodios dependen de ese
+  criterio.
+- **Correr los bordes al azar casi no cambia las conclusiones.** Moviéndolos hasta medio segundo, 10 de las
+  12 comparaciones se sostienen siempre, y las otras dos, en el 98 % y el 73 % de los casos
+  ([GT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/GT-02/README.md)).
+
+## Qué cambió en la referencia, y cuándo
+
+La referencia se revisó dos veces, y las dos veces hubo que corregirla. Cada versión está en git; si un
+documento cuenta otra cantidad de infracciones, es de una versión anterior.
+
+| Fecha (2026) | Qué pasó | Infracciones |
+|---|---|---|
+| 3 de agosto | Primera versión, solo con el rodaje | 35 |
+| 9 de agosto | Entran los 13 clips de obra real | 40 |
+| 9 de agosto | **Revisión a ciegas** de las infracciones de obra real: tres eran errores de anotación. Se había marcado una falta donde no se alcanzaba a ver si la había | 37 |
+| **26 de octubre** | **Revisión de 8 clips del rodaje**: dos infracciones estaban partidas en dos, y se corrigieron otros comienzos y finales | **35**, la vigente |
+
+**¿Cambió después de ver resultados? Sí.** En octubre ya se conocían los de la etapa de desarrollo; la
+campaña final todavía no había empezado. Por eso los 8 clips se eligieron con criterios que no miran lo
+que hizo el sistema. La pantalla de revisión mostraba los cuadros y una pregunta, sin el valor anotado,
+las alertas ni las métricas. Las 318 respuestas las propuso una IA (Claude), que ya había visto las
+alertas de la etapa de desarrollo: por eso no la llamamos revisión a ciegas. Una persona del equipo había
+contestado antes 50 por su cuenta, y coincidieron 46; las demás las aceptó en conjunto, después de ver la
+propuesta. Donde difieren manda la persona. No es una segunda anotación independiente.
+
+**Qué efecto tuvo.** Con las mismas alertas, el F1 del rodaje por escena pasó de 0,789 a 0,841, y por
+sujeto, de 0,930 a 0,899. No favoreció a las dos lecturas por igual. Está todo en la
+[constancia de la revisión](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/registry/revision_dirigida_2026-10/README.md),
+y cómo se llega de ahí a las cifras vigentes, en
+[qué cambió desde la etapa de desarrollo](../resultados/README.md#qué-cambió-desde-la-etapa-de-desarrollo).
+
+**Con qué versión se midió.** La huella que identifica la referencia vigente es la del archivo
+`clip_bench.sha256`, en el [mapa de artefactos](mapa-de-artefactos.md#1-materiales-congelados-y-su-huella).
+
+---
+
+[← Las pruebas de código](verificacion.md) · [Inicio](../README.md) ·
+[Mapa de artefactos →](mapa-de-artefactos.md)

@@ -180,6 +180,57 @@ def test_cifras_solo_aplica_a_resultados(tmp_path):
     assert verificar.revisar_cifras(raiz) == []
 
 
+def test_cifras_alcanza_a_todas_las_paginas_de_resultados(tmp_path):
+    raiz = _repo(tmp_path, {
+        "resultados/README.md": "| a | b |\n|---|---|\n| c | sin cifra |\n",
+        "resultados/etapa-de-desarrollo.md": "| a | b |\n|---|---|\n| c | 0,5 |\n",
+    })
+    v = verificar.revisar_cifras(raiz)
+    assert [(x["archivo"], x["linea"]) for x in v] == [("resultados/etapa-de-desarrollo.md", 3)]
+
+
+# El ancla que arma GitHub a partir de cada título: minúsculas, sin puntuación, guiones por espacios.
+@pytest.mark.parametrize("titulo, ancla", [
+    ("## ¿Qué se construyó?", "qué-se-construyó"),
+    ("## 1. ¿Qué se construyó?", "1-qué-se-construyó"),
+    ("# 3 · De una detección a una alerta", "3--de-una-detección-a-una-alerta"),
+    ("## El banco de imágenes: `bench_v3`", "el-banco-de-imágenes-bench_v3"),
+    ("## Limitaciones declaradas (L1–L8)", "limitaciones-declaradas-l1l8"),
+    ("### **Negrita** y [un enlace](https://github.com/x)", "negrita-y-un-enlace"),
+    ("## e-ovrt_media-plane: detectar", "e-ovrt_media-plane-detectar"),
+])
+def test_ancla_como_la_de_github(tmp_path, titulo, ancla):
+    raiz = _repo(tmp_path, {
+        "a.md": f"[x](b.md#{ancla})\n",
+        "b.md": f"{titulo}\n[acá](#{ancla})\n",
+    })
+    assert verificar.revisar_anclas(raiz) == []
+
+
+def test_ancla_inexistente_falla_en_otro_archivo_y_en_el_mismo(tmp_path):
+    raiz = _repo(tmp_path, {"a.md": "# Uno\n[x](b.md#dos)\n[y](#tres)\n", "b.md": "# Otro\n"})
+    v = verificar.revisar_anclas(raiz)
+    assert [x["linea"] for x in v] == [2, 3]
+    assert all(x["regla"].startswith("(e)") for x in v)
+
+
+def test_titulos_repetidos_llevan_numero(tmp_path):
+    raiz = _repo(tmp_path, {"a.md": "# Uno\n# Uno\n[1](#uno) [2](#uno-1) [3](#uno-2)\n"})
+    v = verificar.revisar_anclas(raiz)
+    assert len(v) == 1 and "uno-2" in v[0]["regla"]
+
+
+def test_un_comentario_en_un_bloque_de_codigo_no_es_un_titulo(tmp_path):
+    raiz = _repo(tmp_path, {"a.md": "```bash\n# Instalar\n```\n[x](#instalar)\n"})
+    assert len(verificar.revisar_anclas(raiz)) == 1
+
+
+def test_ancla_a_un_archivo_que_no_es_md_o_no_existe_se_ignora(tmp_path):
+    # que el archivo exista lo mira la regla (b)
+    raiz = _repo(tmp_path, {"a.md": "[x](f.svg#capa) [y](no.md#z) [w](https://github.com/x#y)\n", "f.svg": "<svg/>"})
+    assert verificar.revisar_anclas(raiz) == []
+
+
 def test_enlace_a_otro_repo_no_cuenta_como_fuente(tmp_path):
     raiz = _repo(tmp_path, {"resultados/README.md":
         "| a | b |\n|---|---|\n| G1 | 0,930 [x](https://github.com/simonll4/e-ovrt_media-plane) |\n"})
@@ -188,11 +239,11 @@ def test_enlace_a_otro_repo_no_cuenta_como_fuente(tmp_path):
 
 def test_revisar_todo_concatena(tmp_path):
     raiz = _repo(tmp_path, {
-        "a.md": "operacion/1 y [x](no.md) y ![f](no.png)\n",
+        "a.md": "operacion/1 y [x](no.md) y ![f](no.png) y [z](#nada)\n",
         "resultados/README.md": "| a | b |\n|---|---|\n| c | 0,5 |\n",
     })
     reglas = sorted(v["regla"][:3] for v in verificar.revisar_todo(raiz))
-    assert reglas == ["(a)", "(b)", "(b)", "(c)", "(d)"]
+    assert reglas == ["(a)", "(b)", "(b)", "(c)", "(d)", "(e)"]
 
 
 def test_main_exit_code_y_salida(tmp_path, capsys):

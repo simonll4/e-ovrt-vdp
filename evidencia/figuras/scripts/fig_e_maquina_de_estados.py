@@ -10,17 +10,18 @@ Lo que la figura tiene que dejar dicho es la tesis del plano de control:
 condición se sostuvo `confirm_after_ms`; un transitorio no llega y resuelve sin
 alertar. Detalles del comportamiento real que el dibujo respeta:
 
-  · Desde `inactive` se puede saltar directo a `confirmed` si la condición ya se
-    cumple con el primer evento (igual al reabrir desde `resolved`; eso lo dice el
-    pie de figura).
+  · Las reglas de la plataforma siempre esperan, así que un cuadro suelto nunca confirma.
+    El motor permite saltar de `inactive` a `confirmed` si una regla no pide esperar; no
+    se dibuja, porque acá no ocurre.
   · `sustained` es el régimen: la evidencia que sigue llegando lo mantiene sin un
     cambio de estado nuevo, así que un episodio largo no multiplica alertas.
-  · A `resolved` se llega por despeje sostenido o por ausencia del sujeto por encima
-    del tiempo de expiración, y la reapertura vuelve a `candidate`, nunca a `inactive`.
+  · A `resolved` se llega cuando la falta deja de verse un rato seguido, y la reapertura
+    vuelve a `candidate`, nunca a `inactive`. El motor también puede cerrar por ausencia
+    del sujeto; el conjunto de patrones de la plataforma no usa esa opción.
 
 Debajo, una franja de tiempo esquemática (sin escala) ancla la máquina a un episodio.
-Las ventanas son las del conjunto de patrones vigente `cr01_cr02_v2`: CR-01 4.000 ms,
-CR-02 7.000 ms.
+Las ventanas son las del conjunto de patrones vigente `cr01_cr02_v2`: CR-01 4.000 ms para
+confirmar y 2.000 para cerrar; CR-02, 7.000 y 3.000.
 
 Uso:
     python3 fig_e_maquina_de_estados.py  (requiere matplotlib; ver README del directorio)
@@ -32,20 +33,20 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from estilo import MONO, caja, franjas, generar, lienzo, mono_negrita  # noqa: E402
+from estilo import MONO, caja, franjas, generar, lienzo  # noqa: E402
 from matplotlib.patches import FancyArrowPatch  # noqa: E402
 
 SALIDA = Path(__file__).resolve().parents[1] / "fig-e-maquina-de-estados"
 
-Y_FILA, ALTO, ANCHO = 33.0, 10.0, 15.0
+Y_FILA, ALTO, ANCHO = 32.0, 11.5, 15.0
 Y_MEDIO = Y_FILA + ALTO / 2
-# (clave, x, y, subtítulo)
+# nombre en el código: (x, y, nombre en la figura, qué pasa ahí)
 ESTADOS = {
-    "inactive": (2.0, Y_FILA, "sin episodio"),
-    "candidate": (27.0, Y_FILA, "evidencia acumulando"),
-    "confirmed": (53.5, Y_FILA, "se emite la ALERTA"),
-    "sustained": (79.5, Y_FILA, "episodio en régimen"),
-    "resolved": (53.5, 12.5, "episodio cerrado"),
+    "inactive": (2.0, Y_FILA, "en regla", "no falta nada"),
+    "candidate": (27.0, Y_FILA, "confirmando", "corre la cuenta"),
+    "confirmed": (53.5, Y_FILA, "ALERTA", "se avisa, una vez"),
+    "sustained": (79.5, Y_FILA, "sigue la alerta", "no se vuelve a avisar"),
+    "resolved": (53.5, 11.5, "resuelta", "el episodio terminó"),
 }
 
 
@@ -65,9 +66,9 @@ def texto(ax, x, y, s, t, *, color=None, tam=9.5, peso="normal", familia=None, h
 
 
 def dibujar(t, tema):
-    fig, ax = lienzo(5.8, ylim=(0, 58))
+    fig, ax = lienzo(5.4, ylim=(0, 54))
 
-    for clave, (x, y, sub) in ESTADOS.items():
+    for clave, (x, y, nombre, sub) in ESTADOS.items():
         alerta = clave == "confirmed"
         neutro = clave in ("inactive", "resolved")
         caja(ax, x, y, ANCHO, ALTO,
@@ -76,62 +77,59 @@ def dibujar(t, tema):
              grosor=2.0 if alerta else 1.5, radio=1.6)
         if alerta:
             franjas(ax, x + 1.6, y + ALTO - 1.25, ANCHO - 3.2, 0.7, color=t["sujeto"], fondo=t["sujeto_suave"], paso=1.0)
-        ax.text(x + ANCHO / 2, y + 5.6, clave, ha="center", va="center", fontproperties=mono_negrita(13),
+        ax.text(x + ANCHO / 2, y + 7.6, nombre, ha="center", va="center", fontsize=13, fontweight="bold",
                 color=t["tinta"], zorder=5)
-        ax.text(x + ANCHO / 2, y + 2.5, sub, ha="center", va="center", fontsize=9.5,
-                fontweight="bold" if alerta else "normal", color=t["tinta"] if alerta else t["tinta_2"], zorder=5)
+        ax.text(x + ANCHO / 2, y + 4.7, sub, ha="center", va="center", fontsize=9.5, color=t["tinta_2"], zorder=5)
+        ax.text(x + ANCHO / 2, y + 2.1, clave, ha="center", va="center", fontsize=9.5, family=MONO,
+                color=t["tinta_2"], zorder=5)
 
     # --- Cadena principal ---
     flecha(ax, (17.0, Y_MEDIO), (27.0, Y_MEDIO), t["tinta_2"])
-    texto(ax, 22.0, Y_MEDIO + 2.6, "primera\nevidencia", t)
+    texto(ax, 22.0, Y_MEDIO + 2.6, "se ve\nuna falta", t)
     flecha(ax, (42.0, Y_MEDIO), (53.5, Y_MEDIO), t["sujeto"], ancho=2.6, cabeza=13)
     texto(ax, 47.75, Y_MEDIO + 2.1, "se sostiene", t, color=t["tinta"], peso="bold")
-    texto(ax, 47.75, Y_MEDIO - 2.1, "confirm_after_ms", t, color=t["tinta"], tam=9, familia=MONO)
+    texto(ax, 47.75, Y_MEDIO - 2.9, "4 s sin casco\n7 s sin chaleco", t, color=t["tinta"])
     flecha(ax, (68.5, Y_MEDIO), (79.5, Y_MEDIO), t["tinta_2"])
-    texto(ax, 74.0, Y_MEDIO + 2.6, "evidencia\nposterior", t)
+    texto(ax, 74.0, Y_MEDIO + 2.1, "no se corrige", t)
 
-    # --- Atajo: la condición ya se cumple con el primer evento ---
-    flecha(ax, (9.5, Y_FILA + ALTO), (58.5, Y_FILA + ALTO), t["tinta_3"], ancho=1.2, rad=-0.22)
-    texto(ax, 33.0, 52.4, "si la condición ya se cumple con el primer evento, salta a confirmed", t, tam=9.5)
-
-    # --- Régimen: la evidencia que sigue llegando no cambia de estado ---
+    # --- Régimen: lo que sigue llegando no cambia de estado ---
     flecha(ax, (83.5, Y_FILA + ALTO), (90.5, Y_FILA + ALTO), t["tinta_3"], ancho=1.2, rad=-1.4, cabeza=9)
-    texto(ax, 87.0, 51.2, "evidencia sostenida:\nsin alertas nuevas", t)
+    texto(ax, 87.0, 51.2, "mientras dure", t)
 
     # --- Cierre del episodio ---
     xr, yr = ESTADOS["resolved"][0], ESTADOS["resolved"][1]
-    flecha(ax, (37.0, Y_FILA), (xr, yr + 6.5), t["tinta_2"])                       # transitorio
+    flecha(ax, (37.0, Y_FILA), (xr, yr + 7.5), t["tinta_2"])                       # transitorio
     flecha(ax, (61.0, Y_FILA), (61.0, yr + ALTO), t["tinta_2"])                    # confirmed → resolved
-    flecha(ax, (87.0, Y_FILA), (xr + ANCHO, yr + 6.0), t["tinta_2"])               # sustained → resolved
-    texto(ax, 49.4, 27.2, "transitorio:\nresuelve\nsin alerta", t, ha="left", color=t["tinta"])
-    texto(ax, 78.0, 22.6, "despeje sostenido, o ausencia\ndel sujeto más allá del\ntiempo de expiración", t, ha="left")
+    flecha(ax, (87.0, Y_FILA), (xr + ANCHO, yr + 7.0), t["tinta_2"])               # sustained → resolved
+    texto(ax, 49.0, 27.2, "duró poco:\nse cierra\nsin avisar", t, ha="left", color=t["tinta"])
+    texto(ax, 79.2, 21.6, "se lo vuelve a ver puesto:\nel casco, 2 s seguidos;\nel chaleco, 3 s", t, ha="left")
 
     # --- Reapertura: vuelve a candidate, nunca a inactive ---
-    flecha(ax, (xr, yr + 2.5), (31.0, Y_FILA), t["tinta_3"], ancho=1.2)
-    texto(ax, 30.0, 20.0, "evidencia nueva:\notro episodio", t, ha="right")
+    flecha(ax, (xr, yr + 3.0), (31.0, Y_FILA), t["tinta_3"], ancho=1.2)
+    texto(ax, 30.0, 19.6, "vuelve la falta:\notro episodio", t, ha="right")
 
     # --- Franja de tiempo esquemática: un episodio ---
-    y0, h = 3.0, 3.2
-    ax.text(2.0, 11.4, "un episodio en el tiempo (esquema, sin escala)", fontsize=9.5,
+    y0, h = 2.6, 3.2
+    ax.text(2.0, 11.0, "un episodio en el tiempo (esquema, sin escala)", fontsize=9.5,
             color=t["tinta_3"], va="center", zorder=5)
     ax.plot([2.0, 14.0], [y0 + h / 2] * 2, color=t["tinta_3"], linewidth=1.2, zorder=4)
     caja(ax, 14.0, y0, 22.0, h, relleno=t["escena_suave"], borde=t["escena"], grosor=1.2, radio=0.6)
-    texto(ax, 25.0, y0 + h / 2, "candidate", t, familia=MONO, color=t["tinta"])
+    texto(ax, 25.0, y0 + h / 2, "confirmando", t, color=t["tinta"])
     caja(ax, 36.6, y0, 45.4, h, relleno=t["sujeto_suave"], borde=t["sujeto"], grosor=1.2, radio=0.6)
-    texto(ax, 59.3, y0 + h / 2, "sustained · sin alertas nuevas", t, color=t["tinta"])
+    texto(ax, 59.3, y0 + h / 2, "sigue la alerta · no se vuelve a avisar", t, color=t["tinta"])
     franjas(ax, 35.7, y0 - 0.7, 0.9, h + 1.4, color=t["sujeto"], fondo=t["fondo"], paso=0.7)
     texto(ax, 36.15, y0 + h + 2.1, "ALERTA", t, color=t["tinta"], peso="bold")
     ax.plot([82.0, 93.0], [y0 + h / 2] * 2, color=t["tinta_3"], linewidth=1.2, zorder=4)
-    texto(ax, 87.5, y0 + h + 1.6, "resolved", t, familia=MONO)
+    texto(ax, 87.5, y0 + h + 1.6, "resuelta", t)
     flecha(ax, (93.0, y0 + h / 2), (98.5, y0 + h / 2), t["tinta_3"], ancho=1.2, cabeza=9)
     texto(ax, 96.0, y0 - 1.4, "tiempo", t, tam=9)
     # La ventana de confirmación, como cota entre la primera evidencia y la alerta.
     ax.plot([14.0, 14.0], [y0 - 0.4, y0 + h + 1.2], color=t["tinta_2"], linewidth=1.2, zorder=5)
-    texto(ax, 14.0, y0 + h + 2.1, "1.ª evidencia", t, color=t["tinta"])
+    texto(ax, 14.0, y0 + h + 2.1, "se ve la falta", t, color=t["tinta"])
     ax.annotate("", xy=(14.2, y0 - 1.8), xytext=(35.3, y0 - 1.8),
                 arrowprops=dict(arrowstyle="<|-|>", color=t["tinta_2"], lw=1.0, shrinkA=0, shrinkB=0,
                                 mutation_scale=7), zorder=5)
-    texto(ax, 24.8, y0 - 3.6, "confirm_after_ms: CR-01 4.000 · CR-02 7.000", t, tam=9, familia=MONO)
+    texto(ax, 24.8, y0 - 3.6, "4 s sin casco · 7 s sin chaleco", t)
     return fig
 
 

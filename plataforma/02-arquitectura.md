@@ -1,69 +1,93 @@
 # 2 · Arquitectura
 
+La plataforma son **tres servicios en fila y una consola que los maneja**. El primero mira el video y dice
+qué ve; el segundo decide si a alguien le falta algo desde hace demasiado, y el tercero avisa. Cada uno
+corre aparte y se puede probar, cambiar o reemplazar sin tocar a los otros.
+
+## Tres servicios y una consola
+
+| Servicio | Puerto | Hace | No hace |
+|---|---|---|---|
+| **Plano de medios** · [`e-ovrt_media-plane`](https://github.com/simonll4/e-ovrt_media-plane) | `:8080` | Recibe imágenes, video grabado, una cámara IP (RTSP) o una OAK-D, busca lo que se le escribió y publica las detecciones de cada cuadro | No conoce los riesgos ni emite alertas |
+| **Plano de control** · [`e-ovrt_control-plane`](https://github.com/Pandulc/e-ovrt_control-plane) | `:8081` | Ve a quién le falta el casco o el chaleco, espera a que la falta se sostenga y confirma la alerta. Puede seguir a cada persona | No mira el video ni avisa a nadie |
+| **Distribución** · [`e-ovrt_alert-distribution`](https://github.com/simonll4/e-ovrt_alert-distribution) | `:8082` | Recibe las alertas confirmadas, decide si corresponde avisar y las publica por MQTT, sin repetir | No crea alertas ni cambia su gravedad |
+| **Consola web** · [`webconsole/`](https://github.com/simonll4/e-ovrt_experimental-setup/tree/main/webconsole) | `:8090` | Configura, lanza y muestra. Guarda lo necesario para repetir cada experimento | No escucha los canales internos |
+
+## Cómo se conectan
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../evidencia/figuras/fig-a-vista-de-procesos-oscuro.svg">
   <img alt="Vista de procesos de la plataforma" src="../evidencia/figuras/fig-a-vista-de-procesos.svg">
 </picture>
 
-**Figura A** (Figura 4.5 del informe). Los tres servicios, con su puerto, y la consola
-que los gobierna por HTTP. Las detecciones viajan de medios a control por ZeroMQ, y las
-alertas confirmadas, de control a distribución por el canal `:5558`, para salir por MQTT
-QoS 1. Los números marcan el orden de arranque que impone el orquestador —control,
-distribución, medios—, para que el control quede suscripto antes de que los medios emitan;
-la no pérdida de alertas no depende de ese orden, sino del publicador, que espera la
-suscripción del distribuidor. Ninguna línea une un bus con la consola: esa ausencia es una
-frontera de diseño.
+**Figura A** (Figura 4.5 del informe). Los tres servicios, con su puerto, y la consola que los
+maneja por HTTP. Las detecciones van de medios a control, y las alertas confirmadas, de control a
+distribución, que las publica por MQTT. Los números marcan el orden en que arrancan —control,
+distribución, medios—, para que quien escucha esté listo antes de que alguien hable. Ninguna línea
+une los canales internos con la consola, y es a propósito: a los servicios les habla solo por HTTP.
 
-## Tres servicios HTTP config-driven y una consola
+*Si no programás, con esto alcanza: seguí en [De una detección a una alerta](03-flujo-de-una-alerta.md).
+Lo que sigue es para quien quiera ver cómo están hechos los mensajes, o cambiar algo.*
 
-| Servicio | Puerto | Hace | No hace |
-|---|---|---|---|
-| Plano de medios (`e-ovrt_media-plane`) | `:8080` | ingesta (carpeta de imágenes, video, RTSP, OAK-D), inferencia open-vocabulary, publica eventos `media.detection.v1` | patrones, alertas, UI |
-| Plano de control (`e-ovrt_control-plane`) | `:8081` | consume detecciones, evalúa CR-01/CR-02 con persistencia temporal e identidad por sujeto, emite alertas confirmadas | notificación externa, UI |
-| Distribución (`e-ovrt_alert-distribution`) | `:8082` | consume alertas confirmadas, política de notificación, entrega MQTT QoS 1 idempotente | recalcular severidad |
-| Consola web (`e-ovrt_experimental-setup/webconsole`) | `:8090` | cliente HTTP de los tres; define, lanza y compara experimentos reproducibles | consumir el bus |
+## Cómo se manejan
 
-La plataforma completa está formada por estos tres servicios más la consola que los
-orquesta. Los tres son *config-driven*: no hay rutas ni umbrales escritos en el código,
-todo se declara en archivos de configuración YAML. Cada uno expone las mismas
-operaciones de gobierno — `POST /api/runs` para disparar una corrida, `GET /healthz` y
-`GET /readyz` para verificar su estado — y el modelo (o la configuración pesada
-equivalente) se carga una única vez al arrancar el servicio, no en cada corrida.
+Las rutas, los umbrales y las reglas se declaran en archivos YAML. Los tres servicios se manejan
+igual: `POST /api/runs` lanza una corrida, y `GET /healthz` y `GET /readyz` dicen si están vivos y
+listos. El modelo se carga una sola vez, al arrancar el plano de medios, y no en cada corrida.
 
-## Contratos versionados
+## Lo que intercambian
 
-La comunicación entre los servicios se apoya en contratos de datos versionados, no en
-acuerdos implícitos. `media.detection.v1` es el evento de detección por cuadro, con un
-`track_id` opcional para cuando hay seguimiento entre cuadros. `bus.envelope.v1` es el
-sobre que transporta esos eventos por el bus de mensajes, con número de secuencia,
-identificador de corrida y marcas de tiempo. A esto se suman los eventos de cambio de
-estado del patrón y de alerta que emite el plano de control, y `run.lifecycle.v1`, que
-marca el inicio y el cierre de cada corrida. La regla de evolución de estos contratos es
-que los cambios son siempre aditivos: quien emite un evento puede omitir un campo nuevo
-sin romper a quien lo consume, y quien consume tolera campos que todavía no conoce.
+Los servicios se entienden por formatos de datos con versión, no por acuerdos implícitos:
 
-## Dos formas de acoplarse
+| Formato | Qué lleva |
+|---|---|
+| `media.detection.v1` | Lo que el detector vio en un cuadro: cajas, etiquetas y confianza. Todavía sin ninguna noción de riesgo |
+| `bus.envelope.v1` | El sobre en que viaja cuando es en vivo: número de orden, corrida y marcas de tiempo |
+| `control.alert.v1` | Una alerta confirmada, con la evidencia que la sostuvo |
+| `run.lifecycle.v1` | El aviso, en vivo, de que una corrida terminó y cómo |
 
-Los servicios se acoplan de dos maneras, según el escenario de despliegue. Por archivo:
-el plano de medios escribe `detections.jsonl` y el plano de control lo relee más tarde.
-Y por bus de mensajes: ZeroMQ en modo publicador/suscriptor con serialización msgpack,
-para cuando ambos servicios corren al mismo tiempo. El archivo JSONL es la fuente de
-verdad en los dos casos — toda corrida en vivo puede reevaluarse después de forma
-offline y produce artefactos idénticos. El detalle de cuándo se usa cada camino está en
-[`04-escenarios-dbe-ebe.md`](04-escenarios-dbe-ebe.md).
+Los cambios solo agregan: quien emite puede sumar un campo sin romper a quien lee, y quien lee
+tolera los que todavía no conoce.
 
-## Deploy integral
+Cómo se ve cada uno, con un ejemplo real: [una detección](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/contracts.md#el-evento) ·
+[una alerta](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/docs/contracts.md#la-alerta) ·
+[un aviso](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/docs/04-contratos-y-artefactos.md).
 
-Toda la plataforma se despliega con un único `docker compose`: la consola, el plano de
-control, la distribución, un broker MQTT y una flota de instancias del plano de medios
-—una por modelo, que la propia consola enciende y apaga—, 13 servicios en total. La
-regla que hace este despliegue portable entre máquinas es la paridad de rutas: la
-consola, el plano de control y la distribución montan el directorio de trabajo
-compartido en la misma ruta absoluta que tiene en la máquina anfitriona, porque los
-contratos entre ellos intercambian rutas de archivo sobre un sistema de archivos
-compartido, no los archivos en sí. Fuente:
-[`infra/platform/`](https://github.com/simonll4/e-ovrt_experimental-setup/tree/informe-2026/infra/platform)
-en `e-ovrt_experimental-setup`.
+## Qué se puede cambiar, y qué hay que tocar
+
+El modelo es una pieza más: se cambia sin tocar las reglas, y las reglas se cambian sin tocar el modelo.
+
+| Para | Qué se toca | Cómo |
+|---|---|---|
+| usar otra variante de un modelo que ya está | un archivo de configuración | [Agregar un modelo](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/architecture.md#agregar-un-modelo) |
+| sumar otra familia de modelos | un adaptador: una clase que recibe la imagen y devuelve, por cada objeto, qué es, con cuánta confianza y dónde está | en la misma página |
+| buscar otro objeto | la lista de palabras, sin entrenar nada. Hay que probar cada palabra: [no todas funcionan](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/EXT-01/README.md) | [Las palabras de una corrida](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/usage.md#las-palabras) |
+| vigilar otra falta del mismo tipo, por ejemplo guantes | una regla más, en un archivo YAML | [Agregar una condición](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/docs/architecture.md#agregar-una-condición) |
+| vigilar un riesgo de otro tipo, por ejemplo entrar a una zona | un evaluador nuevo en el plano de control. No está hecho | en la misma página |
+| sumar un dato a cada detección: velocidad, postura, máscara | un campo opcional en el evento, y declararlo en la regla que lo use. No está hecho | Los tres tramos: [al evento](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/contracts.md#cómo-sumar-un-dato-al-evento), [a la regla](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/docs/contracts.md#cómo-usar-un-dato-nuevo-del-evento) y [al aviso](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/docs/04-contratos-y-artefactos.md#cómo-sumar-un-dato-al-aviso) |
+| avisar por otro medio, por ejemplo un correo | un canal nuevo en la distribución. No está hecho | [Agregar un canal](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/docs/02-arquitectura.md#agregar-un-canal) |
+
+Se probaron las tres primeras: cuatro modelos de dos familias, y dos objetos que el proyecto nunca había buscado.
+
+## Dos formas de conectarlos
+
+**Por archivo.** El plano de medios escribe `detections.jsonl` y el plano de control lo lee después.
+**Por bus de mensajes** (ZeroMQ, con los datos en msgpack), cuando los dos corren a la vez. En los
+dos casos el archivo es la fuente de verdad: una corrida en vivo se puede volver a evaluar después,
+y [da lo mismo](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-02/README.md).
+Cuándo se usa cada una está en [4 · Dos escenarios](04-escenarios-dbe-ebe.md).
+
+## Levantarla entera
+
+Un solo archivo de Docker Compose describe los 13 contenedores: la consola, el plano de control, la
+distribución, el servidor MQTT y nueve instancias del plano de medios, una por configuración del
+modelo, que la consola prende y apaga. Así corrió la campaña final, y el registro de ese equipo está
+en [PLAT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PLAT-01/README.md).
+
+La regla que la hace portable: la consola, el plano de control y la distribución ven la carpeta de
+trabajo en la misma ruta que la máquina donde corren, porque se pasan rutas de archivos y no los
+archivos. Los pasos están en
+[`infra/platform/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/infra/platform/README.md).
 
 ---
 
