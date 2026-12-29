@@ -77,7 +77,8 @@ congelado en ese tag.
   a la primera detección, idénticos). Δ F1 **+0,141**, IC [+0,032; +0,258].
   [clip_bench](https://github.com/simonll4/e-ovrt_experimental-setup/blob/informe-2026/results/clip_bench/index.md)
 - La histéresis rescata percepción intermitente (CR-02 llega a recall 1,000 con SDR 0,281)
-  pero es palanca de doble filo.
+  pero es palanca de doble filo. Ese 0,281 promedia siete clips, y en dos también falta el casco;
+  en los cinco donde solo falta el chaleco es 0,160.
   [clip_bench](https://github.com/simonll4/e-ovrt_experimental-setup/blob/informe-2026/results/clip_bench/index.md)
 
 ## 4. El costo del tiempo real (densidad de evidencia)
@@ -92,7 +93,7 @@ prompts `cr01_cr02_v2_short`; la única variable es el *stride* (1, 7, 15 y 26 s
 A la izquierda, el F1 de episodios por escena y por sujeto; a la derecha, la ganancia del
 sujeto con su intervalo de confianza del 95 % (bootstrap pareado por clip), que en las
 cuatro densidades queda a la derecha del cero. La cinta marca las cadencias que sostuvo el
-camino en vivo (medidas entre 1,16 y 4,42 fps). Los clips negativos no entran al F1 —su
+camino en vivo (entre 1,16 y 4,42 fps, con la cuenta de entonces). Los clips negativos no entran al F1 —su
 métrica son los falsos positivos, 0 de 4 en las ocho campañas— y no se grafica el SDR, que
 no es comparable entre cadencias; con 34 episodios evaluables, las diferencias de F1
 menores a ~0,02 están dentro de la resolución del banco. Fuente:
@@ -105,8 +106,13 @@ menores a ~0,02 están dentro de la resolución del banco. Fuente:
 | 2,00 (lo que corrió el rodaje) | 0,738 (R3) | 0,875 (R4) | [clip_bench](https://github.com/simonll4/e-ovrt_experimental-setup/blob/informe-2026/results/clip_bench/index.md) |
 | 1,15 (peor caso) | 0,646 (R5) | 0,742 (R6) | [clip_bench](https://github.com/simonll4/e-ovrt_experimental-setup/blob/informe-2026/results/clip_bench/index.md) |
 
+Los nombres «techo live» y «peor caso» salieron de una cuenta que después se corrigió: dividía los cuadros por
+toda la corrida, incluido abrir y cerrar la cámara, y daba de menos. Las tres densidades valen como lo que
+son, uno de cada 7, 15 o 26 cuadros, y sus F1 no cambian.
+
 - En vivo: `bus_dropped_events = 0` en las 6 corridas del rodaje; fps del plano de medios
-  3,75 → 4,42 (+18 %) con la optimización de arranque del plano de medios; G2A 630–890 ms
+  3,75 → 4,42 (+18 %) al sacar una conversión de imagen que sobraba, en una rama que no se integró a la plataforma
+  (los resultados finales se midieron sin ella); G2A 630–890 ms
   con GDINO en vivo;
   `capture_to_host` 202–217 ms.
   [realtime](https://github.com/simonll4/e-ovrt_experimental-setup/blob/informe-2026/results/realtime/index.md)

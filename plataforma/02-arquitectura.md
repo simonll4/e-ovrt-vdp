@@ -35,6 +35,11 @@ Las rutas, los umbrales y las reglas se declaran en archivos YAML. Los tres serv
 igual: `POST /api/runs` lanza una corrida, y `GET /healthz` y `GET /readyz` dicen si están vivos y
 listos. El modelo se carga una sola vez, al arrancar el plano de medios, y no en cada corrida.
 
+El modelo corre en la GPU con PyTorch, en media precisión y tal como se publica. El video de la cámara IP y los clips
+se decodifican por software. No se usaron ONNX Runtime, TensorRT ni NVDEC, que podrían acelerarlo: cuánto, no se
+midió. El detalle está en
+[«Con qué se ejecuta»](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/architecture.md#con-qué-se-ejecuta).
+
 ## Lo que intercambian
 
 Los servicios se entienden por formatos de datos con versión, no por acuerdos implícitos:

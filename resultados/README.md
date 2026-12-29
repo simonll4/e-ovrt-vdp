@@ -185,8 +185,8 @@ En una prueba aparte, de tres tomas, la misma cuenta por cuadro dio 495 milésim
 unos 12 segundos en que todo tardó más, y no se encontró la causa
 ([RT-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-03/README.md)).
 
-El equipo se había fijado un límite de 0,25 segundos de la captura al resultado. En las tomas del guion lo pasó uno
-de cada cinco cuadros. No cambia cuándo sale la alerta, porque lo que manda es la espera de la regla.
+Antes de medir, el equipo había estimado hasta 0,25 segundos de la captura al resultado. En las tomas del guion lo pasó uno
+de cada cinco cuadros: la cámara y el modelo tardaron más de lo previsto. Casi no cambia cuándo sale la alerta, porque lo que manda es la espera de la regla.
 
 **Los cuatro modelos con el mismo guion**, una persona cerca de la cámara. Lo que tardó en avisar va en
 segundos desde que se le pide a la persona sacarse la prenda, y es la mediana de las tomas en que avisó. Lo

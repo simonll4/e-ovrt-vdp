@@ -71,10 +71,10 @@ completo, con el nombre que tiene cada cosa en el código, está en
 | **AP50 y mAP50** | Qué tan bien encuentra un modelo un tipo de objeto en imágenes, de 0 a 1. Un acierto pide que la caja del modelo y la anotada se superpongan en la mitad o más (IoU de 0,5). Entre fuentes, se promedia según cuántos objetos anotados tiene cada una. El mAP50 es el promedio de los cuatro tipos. |
 | **Intervalo del 95 %** | Entre qué valores cae una diferencia 95 de cada 100 veces, cuando se repite la cuenta sorteando los clips. Si no toca el cero, acá se dice que es *firme*. |
 | **SDR** | Cobertura del episodio: qué parte de su duración quedó cubierta por la detección de la falta. Un corte de un solo cuadro no la interrumpe. |
-| **fps** | Cuadros por segundo. |
-| **Tiempo real** | Acá: seguir el ritmo de la cámara, a 5 cuadros por segundo, sin que el atraso crezca. No es que el aviso salga al instante: la regla espera a propósito 4 segundos sin casco, o 7 sin chaleco. |
+| **fps** | Cuadros por segundo. Dice cuántos se analizan, no [cuánto tarda cada uno](plataforma/04-escenarios-dbe-ebe.md#qué-pasa-cuando-el-detector-no-da-abasto). |
+| **Tiempo real** | Acá: analizar una cámara en vivo a 5 cuadros por segundo, sin que el atraso crezca y con un máximo para el aviso, de 10 segundos sin casco y 20 sin chaleco. No es que el aviso salga al instante: la regla espera a propósito 4 segundos sin casco, o 7 sin chaleco. |
 | **Mediana, p50 y p95** | La mediana, o p50, es el valor del medio: la mitad de los casos dio eso o menos. El p95, lo mismo con 95 de cada 100. |
-| **G2A** | Latencia por cuadro: desde que el detector toma un cuadro hasta que termina de analizarlo. No cuenta lo que tarda en llegar desde la cámara. |
+| **G2A** | Latencia por cuadro: desde que la plataforma lee un cuadro hasta que el detector termina de analizarlo. Incluye la espera en la cola, si la hay. No cuenta lo que tarda en llegar desde la cámara ni lo que sigue, que es la regla y el aviso ([por qué](plataforma/04-escenarios-dbe-ebe.md#cómo-se-mide-el-tiempo)). |
 | **De la captura al resultado** | Desde que la cámara toma el cuadro hasta que está analizado. Incluye el viaje y la espera. |
 | **Huella (SHA-256)** | Un código que cambia si el archivo cambia. Sirve para comprobar que es el mismo. |
 
