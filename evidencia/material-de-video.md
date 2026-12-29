@@ -68,6 +68,24 @@ empieza y termina cada infracción. Las reglas están en el
 [protocolo de anotación](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets-videos/docs/etiquetado-cvat.md). Las primeras cajas las propuso Grounding DINO base, y no el modelo del
 perfil operativo, para no medirlo contra sí mismo. Base también se evalúa, como perfil de contraste.
 
+**Fue uno de los trabajos más largos del proyecto**: del orden de 50 horas, estimadas por las fechas que guarda
+CVAT. Hubo que seguir a cada persona de principio a fin, y decidir en cada tramo si llevaba el casco y el
+chaleco, si no los llevaba o si no se podía ver:
+
+| | Rodaje | Obra real | Total |
+|---|---:|---:|---:|
+| Duración | 17 min 53 s | 15 min 4 s | 32 min 57 s |
+| Trayectorias de persona seguidas | 52 | 222 | 274 |
+| Cajas de persona | 37.423 | 163.120 | 200.543 |
+| Infracciones que daba el borrador del modelo | 48 | 55 | 103 |
+| Infracciones en la referencia | 33 | 2 | 35 |
+
+Las cajas no se dibujaron una por una: se fijan en algunos cuadros y CVAT completa los del medio. La última
+diferencia es la que justifica el trabajo: sin corregir, la obra real habría tenido 55 infracciones, y tiene 2. El
+clip más largo, de seis minutos, llevó más de una jornada y no tiene ninguna que alcance el mínimo. El paso a paso, las decisiones
+difíciles y cómo volver a sacar estas cifras están en
+[cómo se anotó el banco de video](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets-videos/docs/como-se-anoto.md).
+
 Tres cosas que conviene saber:
 
 - **Cada clip lo anotó una sola persona, integrante del equipo.** La anotación se repartió entre los
@@ -77,8 +95,9 @@ Tres cosas que conviene saber:
 - **En 8 clips del rodaje la persona queda tapada unos segundos** en medio de la infracción. Ahí se
   decidió, con firma y motivo, que la falta seguía. Los bordes de esos episodios dependen de ese
   criterio.
-- **Correr los bordes al azar casi no cambia las conclusiones.** Moviéndolos hasta medio segundo, 10 de las
-  12 comparaciones se sostienen siempre, y las otras dos, en el 98 % y el 73 % de los casos
+- **Correr los bordes al azar casi no cambia las comparaciones, pero sí el valor.** Moviéndolos hasta medio segundo, 10 de las
+  12 comparaciones se sostienen siempre, y las otras dos, en el 98 % y el 73 % de los casos. El F1, en cambio, se mueve: de 0,754 a 0,870 mirando la
+  escena y de 0,866 a 0,955 siguiendo a cada persona
   ([GT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/GT-02/README.md)).
 
 ## Qué cambió en la referencia, y cuándo

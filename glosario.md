@@ -17,7 +17,7 @@ completo, con el nombre que tiene cada cosa en el código, está en
 | **CR-02** | Persona sin chaleco de alta visibilidad. Se confirma a los 7 segundos. |
 | **Episodio** | Una infracción con principio y fin en el video. Es lo que hay que avisar, una sola vez. |
 | **Falsa alarma** | Una alerta que no corresponde a ninguna infracción de la referencia, o que sale antes o después de tiempo. Para ser un acierto tiene que salir entre 4 y 10 segundos después de que empieza la falta de casco, o entre 7 y 20 si es de chaleco, con medio segundo de tolerancia. Si sale durante una falta anotada demasiado corta para avisar, se cuenta aparte; con la configuración de la plataforma no pasó nunca. |
-| **Aviso repetido** | Una alerta más sobre el mismo episodio, después de que el sistema lo había dado por terminado. Se cuenta aparte y no es falsa alarma. El informe lo llama *re-alerta*. No confundir con las 38 «de más» de obra real: ahí no había ningún episodio que avisar, así que sí son falsas alarmas. |
+| **Aviso repetido** | Una alerta más sobre un episodio ya avisado a tiempo: el sistema lo había dado por terminado, pero la falta seguía. Se cuenta aparte y no es falsa alarma. El informe lo llama *re-alerta*. No confundir con las 38 «de más» de obra real: ahí no había ningún episodio que avisar, así que sí son falsas alarmas. |
 
 ## Cómo lo hace el sistema
 
@@ -67,7 +67,7 @@ completo, con el nombre que tiene cada cosa en el código, está en
 |---|---|
 | **Precisión** | De lo que el sistema avisó, qué parte era cierto. |
 | ***Recall*** | De lo que tenía que avisar, qué parte avisó. |
-| **F1** | Junta precisión y *recall* en un número de 0 a 1. Con 1 no se escapa ni sobra nada. En las alertas se calcula sobre los clips que tienen alguna infracción; las falsas alarmas de los otros van aparte. |
+| **F1** | Junta precisión y *recall* en un número de 0 a 1. Con 1 no se escapa ni sobra nada. En las alertas se suman los aciertos, las falsas alarmas y las infracciones perdidas de todos los clips que tienen alguna infracción, y se calcula una sola vez (promedio *micro*); las falsas alarmas de los otros clips van aparte. |
 | **AP50 y mAP50** | Qué tan bien encuentra un modelo un tipo de objeto en imágenes, de 0 a 1. Un acierto pide que la caja del modelo y la anotada se superpongan en la mitad o más (IoU de 0,5). Entre fuentes, se promedia según cuántos objetos anotados tiene cada una. El mAP50 es el promedio de los cuatro tipos. |
 | **Intervalo del 95 %** | Entre qué valores cae una diferencia 95 de cada 100 veces, cuando se repite la cuenta sorteando los clips. Si no toca el cero, acá se dice que es *firme*. |
 | **SDR** | Cobertura del episodio: qué parte de su duración quedó cubierta por la detección de la falta. Un corte de un solo cuadro no la interrumpe. |

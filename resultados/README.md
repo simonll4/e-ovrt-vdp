@@ -132,7 +132,8 @@ las 33 infracciones:
 - Al sumar las dos formas, esas 7 las detecta la deducida.
 - La última fila busca solo la falta de casco, y esas 7 también le cuentan como no detectadas.
 
-El F1 no cuenta las falsas alarmas de los clips sin infracción, que van aparte. Además:
+El F1 se calcula con los totales de la tabla, no promediando clip por clip. No cuenta las falsas alarmas de los clips
+sin infracción, que van aparte. Además:
 
 - Seguir a cada persona suma por dos motivos parecidos: lleva la cuenta de cada identidad por
   separado, y no juzga a quien se ve con poca confianza
@@ -301,9 +302,9 @@ tenían y una persona revisó sus respuestas, sin cambiar ninguna: coincidieron 
   configuración) coinciden con su huella ([INT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/INT-01/README.md),
   [INT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/INT-02/README.md),
   [INT-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/INT-03/README.md)).
-- **Las conclusiones aguantan errores chicos de anotación.** Moviendo al azar los bordes de cada
-  infracción hasta medio segundo, 10 de las 12 comparaciones se sostienen siempre (una, la de obra
-  real, por construcción: compara clips sin infracción); las otras dos, en el 98 % y el 73 % de los casos
+- **Las conclusiones aguantan errores chicos en los tiempos anotados.** Moviendo al azar los bordes de cada
+  infracción hasta medio segundo, 10 de las 12 comparaciones se sostienen siempre (en la de obra
+  real solo se mueven faltas más cortas que el mínimo); las otras dos, en el 98 % y el 73 % de los casos
   ([GT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/GT-02/README.md)).
 - **Lo que falta:** cada clip de la referencia lo anotó una sola persona, sin una segunda que la
   controle.
@@ -424,6 +425,9 @@ referencia · INT, integridad de los datos · PLAT, el equipo.
   sujeto, de 0,930 a 0,899
   ([ALR-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-02/README.md);
   [cómo se hizo](../evidencia/material-de-video.md#qué-cambió-en-la-referencia-y-cuándo)).
+- **No se midió si el sistema identifica a quien está en falta entre varias personas.** Se cuenta la falta y el
+  momento. En el rodaje los 32 aciertos siguiendo a cada persona señalan bien, pero en 29 había una sola persona en
+  cuadro; en obra real, con la configuración final, ningún aviso salió a tiempo y sobre la persona correcta.
 - **En 18 de las 147 fotos «de obra» no se ve una obra.** El banco no se modificó, y sin ellas la conclusión
   es la misma ([cuáles son](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/registry/curation_bench_obra.md#qué-quedó-adentro)).
 - **Los cuatro modelos no quedan ordenados del mejor al peor.** Cada prueba mide otra cosa.

@@ -51,14 +51,49 @@ distintas. La procedencia y las salvedades de cada una están en la
 | **Rodaje**: actuado por los autores, con guion, en un espacio interior | 34 | 30 | 4 | 33 |
 | **Obra real**: videos de una construcción, publicados por terceros | 13 | 2 | 11 | 2 |
 
-Los dos orígenes se informan siempre por separado. Cada clip lo anotó una persona, mirando el video:
-cuándo empieza y cuándo termina cada infracción. Esa anotación también puede tener errores, y buscarlos fue parte
+Los dos orígenes se informan siempre por separado. Un modelo propuso un borrador y una persona corrigió cada clip,
+mirando el video: quién es quién y, en cada tramo, si lleva el casco y el chaleco. De ahí se calcula cuándo empieza y
+cuándo termina cada infracción. [Cuánto trabajo fue](../evidencia/material-de-video.md#cómo-se-anotó-la-referencia).
+Esa anotación también puede tener errores, y buscarlos fue parte
 del trabajo: hubo dos revisiones, en agosto y en octubre de 2026, y las dos la corrigieron.
 [Qué cambió en la referencia, y cuándo](../evidencia/material-de-video.md#qué-cambió-en-la-referencia-y-cuándo).
 
 **Una alerta es un acierto si sale a tiempo:** entre 4 y 10 segundos después de que empieza la falta de
-casco, o entre 7 y 20 si es de chaleco, con medio segundo de tolerancia. Si sale antes, cuenta como falsa
+casco, o entre 7 y 20 si es de chaleco, con medio segundo de tolerancia. Si sale antes o después, cuenta como falsa
 alarma aunque la falta sea real: de las 7 del rodaje por escena, 3 son así.
+
+La tolerancia es de la evaluación y no acorta la espera de la regla. La regla cuenta sus 4 o 7 segundos desde que ve
+la falta por primera vez; la evaluación mide desde el inicio que anotó una persona.
+
+**La cuenta no mira a qué persona señala el aviso.** Mide si se avisó a tiempo que en la escena había una infracción,
+no si se identificó a quien la comete. Se revisó aparte: en el rodaje, los 32 aciertos siguiendo a cada persona
+señalan a quien estaba en falta, pero en 29 había una sola persona en cuadro. En obra real, el único acierto señala a
+otra persona ([los detalles](../resultados/README.md#6-qué-pasa-en-obra-real)).
+
+**Un aviso repetido no es un acierto ni una falsa alarma.** Es otra alerta por una falta que ya se había avisado a
+tiempo y que sigue. Se cuenta aparte y no entra en el F1. En el rodaje hubo 8 mirando la escena y 8 siguiendo a cada
+persona; si contaran como falsas alarmas, el F1 bajaría de 0,841 a 0,753 y de 0,955 a 0,853. Por eso, antes de
+comparar un F1 con el de otro trabajo hay que mirar qué cuenta cada uno. En los clips sin infracciones no hay avisos
+repetidos: ahí, cada alerta que se repite es una falsa alarma más, salvo que salga durante una falta anotada más corta que el
+mínimo, que también se cuenta aparte.
+
+**El F1 sale de los totales, no de promediar clips.** Se suman los aciertos, las falsas alarmas y las infracciones
+perdidas de todos los clips que tienen alguna infracción, y con esos totales se hace una sola cuenta (es lo que se
+llama promedio *micro*):
+
+```
+F1 = 2 × aciertos / (2 × aciertos + falsas alarmas + perdidas)
+```
+
+| Rodaje, perfil operativo | Infracciones | Aciertos | Perdidas | Falsas alarmas | Precisión | *Recall* | F1 |
+|---|---|---|---|---|---|---|---|
+| Mirando la escena | 33 | 29 | 4 | 7 | 0,806 | 0,879 | **0,841** |
+| Siguiendo a cada persona | 33 | 32 | 1 | 2 | 0,941 | 0,970 | **0,955** |
+
+Los clips sin infracciones no entran en esa cuenta. Es una elección, no una obligación: ahí no hay nada que acertar, así
+que agregar ese material solo podría bajar el F1, aunque el sistema fuera el mismo. Sus falsas alarmas se informan aparte, y el F1 se lee siempre junto con ellas: en el rodaje son 0; en obra real, 26 mirando la escena y 137
+siguiendo a cada persona. Si la única alerta de una infracción sale fuera de tiempo, pesa dos veces: como falsa alarma y como infracción
+perdida.
 
 ## Primero se escribe, después se mide
 
