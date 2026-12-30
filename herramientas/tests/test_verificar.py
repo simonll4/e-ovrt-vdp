@@ -148,8 +148,8 @@ def test_imagen_html_externa_se_ignora(tmp_path):
     assert verificar.revisar_imagenes(raiz) == []
 
 
-RES = "https://github.com/simonll4/e-ovrt_experimental-setup/blob/HEAD/results/clip_bench/index.md"
-FT = "https://github.com/simonll4/e-ovrt_experimental-setup/blob/HEAD/finetuning/manifests/x.json"
+RES = "https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/HEAD/results/clip_bench/index.md"
+FT = "https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/HEAD/finetuning/manifests/x.json"
 
 
 def test_fila_con_cifra_y_enlace_a_results_pasa(tmp_path):
@@ -197,7 +197,8 @@ def test_cifras_alcanza_a_todas_las_paginas_de_resultados(tmp_path):
     ("## El banco de imágenes: `bench_v3`", "el-banco-de-imágenes-bench_v3"),
     ("## Limitaciones declaradas (L1–L8)", "limitaciones-declaradas-l1l8"),
     ("### **Negrita** y [un enlace](https://github.com/x)", "negrita-y-un-enlace"),
-    ("## e-ovrt_media-plane: detectar", "e-ovrt_media-plane-detectar"),
+    ("## e-ovrt-vdp-media-plane: detectar", "e-ovrt-vdp-media-plane-detectar"),
+    ("## e-ovrt_datasets: los datos", "e-ovrt_datasets-los-datos"),
 ])
 def test_ancla_como_la_de_github(tmp_path, titulo, ancla):
     raiz = _repo(tmp_path, {
@@ -233,7 +234,7 @@ def test_ancla_a_un_archivo_que_no_es_md_o_no_existe_se_ignora(tmp_path):
 
 def test_enlace_a_otro_repo_no_cuenta_como_fuente(tmp_path):
     raiz = _repo(tmp_path, {"resultados/README.md":
-        "| a | b |\n|---|---|\n| G1 | 0,930 [x](https://github.com/simonll4/e-ovrt_media-plane) |\n"})
+        "| a | b |\n|---|---|\n| G1 | 0,930 [x](https://github.com/simonll4/e-ovrt-vdp-media-plane) |\n"})
     assert len(verificar.revisar_cifras(raiz)) == 1
 
 

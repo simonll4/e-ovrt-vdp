@@ -11,7 +11,7 @@ lee gente que no participó del trabajo. Seis reglas:
    este repositorio, los cinco públicos de código, el informe y la bibliografía. Para quien viene de
    afuera, cualquier otra cosa es un enlace muerto.
 3. **Ninguna cifra sin su fuente.** Cada fila con una cifra de resultado enlaza a la prueba de donde sale,
-   en `results/` o `finetuning/` de `e-ovrt_experimental-setup`. Este repositorio muestra cifras; no las
+   en `results/` o `finetuning/` de `e-ovrt-vdp-experimental-setup`. Este repositorio muestra cifras; no las
    produce.
 4. **Sin binarios pesados.** Sí: figuras, capturas de la consola y el PDF del informe. No: videos,
    documentos `.docx`, conjuntos de datos, pesos de modelos ni corridas.
@@ -42,7 +42,7 @@ que no falte ninguna imagen. Las demás las cuida quien escribe. Una línea punt
 
 | Si cambia… | Se toca |
 |---|---|
-| un resultado | primero `results/` en `e-ovrt_experimental-setup`; después, [`resultados/`](resultados/README.md) y las cifras de la [portada](README.md) |
-| la explicación de un término de la consola | el texto de la consola en `e-ovrt_experimental-setup`, y se vuelve a exportar [`como-leer.md`](evidencia/consola/como-leer.md), que no se edita a mano |
+| un resultado | primero `results/` en `e-ovrt-vdp-experimental-setup`; después, [`resultados/`](resultados/README.md) y las cifras de la [portada](README.md) |
+| la explicación de un término de la consola | el texto de la consola en `e-ovrt-vdp-experimental-setup`, y se vuelve a exportar [`como-leer.md`](evidencia/consola/como-leer.md), que no se edita a mano |
 | una figura | su script, en [`evidencia/figuras/scripts/`](evidencia/figuras/README.md#volver-a-dibujarlas) |
 | un comando para instalar o probar | el `README` del repositorio de código, y el resumen de [`repositorios/`](repositorios/README.md) |

@@ -98,8 +98,8 @@ Tres cosas que conviene saber:
 - **Correr los bordes al azar casi no cambia las comparaciones, pero sí el valor.** Moviéndolos hasta medio segundo, 10 de las
   12 comparaciones se sostienen siempre, y las otras dos, en el 98 % y el 73 % de los casos. El F1, en cambio, se mueve: de 0,754 a 0,870 mirando la
   escena y de 0,866 a 0,955 siguiendo a cada persona
-  ([GT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/GT-02/README.md); los rangos, en
-  [su evaluación](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/GT-02/evals/gt02.json)).
+  ([GT-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/GT-02/README.md); los rangos, en
+  [su evaluación](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/GT-02/evals/gt02.json)).
 
 ## Qué cambió en la referencia, y cuándo
 

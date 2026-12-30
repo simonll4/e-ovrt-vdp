@@ -73,7 +73,7 @@ demostración y muestra [el mensaje tal como llegó](../evidencia/consola/README
 «Entregado» quiere decir que el servidor lo recibió, no que alguien lo leyó. Si no responde, hay tres
 intentos, separados por medio segundo. Un registro en disco evita volver a publicar un aviso ya
 entregado cuando se distribuyen otra vez las mismas alertas
-([el detalle](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/README.md#dónde-termina-una-alerta)).
+([el detalle](https://github.com/simonll4/e-ovrt-vdp-alert-distribution/blob/main/README.md#dónde-termina-una-alerta)).
 
 ## Cómo se ve
 

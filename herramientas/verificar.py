@@ -157,7 +157,7 @@ def revisar_anclas(raiz: Path) -> list[dict]:
 
 CIFRA = re.compile(r"\d+,\d+|\bp95\b|\bn\s*=\s*\d")
 ENLACE_FUENTE = re.compile(
-    r"https://github\.com/simonll4/e-ovrt_experimental-setup/blob/[^/\s)]+/(results|finetuning)/"
+    r"https://github\.com/simonll4/e-ovrt-vdp-experimental-setup/blob/[^/\s)]+/(results|finetuning)/"
 )
 CARPETA_CIFRAS = "resultados"
 _SEPARADOR = re.compile(r"^\|\s*[-:]")

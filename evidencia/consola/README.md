@@ -4,7 +4,7 @@ La consola es la pantalla desde la que se maneja la plataforma: muestra qué est
 pruebas, sigue una demostración en vivo y deja recorrer los resultados.
 
 **Se puede abrir sin cámara, sin placa de video y sin ningún otro servicio**, con los resultados finales
-adentro: [cómo abrirla y qué hay en cada pantalla](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/webconsole/README.md).
+adentro: [cómo abrirla y qué hay en cada pantalla](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/webconsole/README.md).
 Qué quiere decir cada término está en [cómo leer la consola](como-leer.md).
 
 ## La plataforma encendida
@@ -18,7 +18,7 @@ porque todos usan la misma placa de video.
 **Qué significa.** La plataforma entera corre en una notebook. Con el modelo que se usa por defecto ya
 cargado, la placa tiene ocupados 2,2 de sus 8 GB. La captura es del 29 de noviembre de 2026 y forma parte
 de una prueba, la que registra con qué se obtuvieron los resultados finales
-([PLAT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PLAT-01/README.md)).
+([PLAT-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PLAT-01/README.md)).
 
 ## El aviso, tal como llega
 
@@ -31,7 +31,7 @@ persona y el lugar de la imagen donde estaba.
 **Qué significa.** Al pie están las dos esperas. Los 4,2 segundos hasta confirmar son a propósito: la
 regla exige que la falta se sostenga 4. Una vez confirmada, el aviso llegó en 14 milésimas de segundo. Es
 de una toma en vivo del 7 de noviembre de 2026
-([RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md)).
+([RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md)).
 Qué se hace con él depende de quién esté suscripto:
 [dónde termina la alerta](../../plataforma/03-flujo-de-una-alerta.md#dónde-termina-la-alerta).
 

@@ -33,11 +33,11 @@ estados en castellano.
 
 - **A y E** se dibujan desde el diseño: la arquitectura y los estados que define el plano de control.
 - **C** parte de un cuadro del clip `a_p1_c04`, del rodaje propio, con las cajas que dibujó el programa de
-  `defensa/` de `e-ovrt_experimental-setup`. El script agrega las llamadas y cambia la barra de tiempo del
+  `defensa/` de `e-ovrt-vdp-experimental-setup`. El script agrega las llamadas y cambia la barra de tiempo del
   video por una línea a escala, con los tiempos que registró la prueba
-  [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md).
+  [ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md).
 - **D** lee los resultados de ocho pruebas y los intervalos de
-  [DEN-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-07/README.md). **Falla** si
+  [DEN-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-07/README.md). **Falla** si
   la ventaja publicada no es la resta de los dos F1.
 - **B** lee las ocho campañas equivalentes de la etapa de desarrollo, con el mismo control.
 - **F** lleva sus datos escritos en el script: salen de tablas de análisis que no tienen archivo propio.
@@ -55,7 +55,7 @@ python3 fig_e_maquina_de_estados.py
 python3 fig_f_frontera_juzgabilidad.py
 ```
 
-La B y la D necesitan el repositorio `e-ovrt_experimental-setup` clonado al lado de éste, o la variable
+La B y la D necesitan el repositorio `e-ovrt-vdp-experimental-setup` clonado al lado de éste, en la carpeta `e-ovrt_experimental-setup`, o la variable
 `EOVRT_RESULTS` con la ruta de su carpeta `results/`. La C lo usa, si está, para comprobar sus tiempos.
 Si los datos no cambiaron, los archivos salen idénticos. Hacen falta las fuentes Lato y Ubuntu Mono: sin
 ellas cambia el aspecto, no el contenido.

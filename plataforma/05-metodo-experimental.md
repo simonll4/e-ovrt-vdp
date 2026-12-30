@@ -103,7 +103,7 @@ corre se niega a seguir si ese archivo cambió. Al terminar, una persona revisa 
 el cierre. Si hubo que cambiar algo, queda como enmienda, también fechada.
 
 Eso permite tratar un «no cumplió» como un resultado y no como un fracaso. Los archivos están en
-[`experiments/evidencia/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/experiments/evidencia/README.md).
+[`experiments/evidencia/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/experiments/evidencia/README.md).
 
 **No quiere decir que siempre se midiera a ciegas.** En 27 pruebas ya se sabía qué tenía que dar, y se
 corrieron para comprobar que se repite en el equipo final. En 22 había una medición anterior; ocho de
@@ -121,7 +121,7 @@ plataforma, y es la que vale:
 [qué cambió entre una y otra](../resultados/README.md#qué-cambió-desde-la-etapa-de-desarrollo).
 
 El ajuste fino con fotos de obra siguió su propio protocolo, con sus criterios fijados antes de medir:
-[cómo fue](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/README.md).
+[cómo fue](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/finetuning/README.md).
 
 ## Cómo leer las cifras
 

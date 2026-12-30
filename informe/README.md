@@ -31,21 +31,21 @@ Las que más se citan. Cada enlace lleva a la página de la prueba, con todos su
 
 | Cifra | Qué es | Prueba |
 |---|---|---|
-| 0,841 | F1 de las alertas del rodaje, mirando la escena: 29 de 33 y 7 falsas alarmas | [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md) |
-| 0,955 | Lo mismo, siguiendo a cada persona: 32 de 33 y 2 falsas alarmas | [ALR-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
-| 0,676 · 0,374 · 0,356 | F1 del rodaje, mirando la escena, con los otros tres modelos | [ALR-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-03/README.md) · [ALR-11](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-11/README.md) · [ALR-15](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-15/README.md) |
-| 0,162 | F1 del rodaje si se pide la infracción directamente | [ALR-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-04/README.md) |
-| 26 | Falsas alarmas en obra real, mirando la escena | [ALR-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-07/README.md) |
-| 137 | Falsas alarmas en obra real, siguiendo a cada persona, y la causa de cada una | [ALR-08](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-08/README.md) · [ERR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ERR-01/README.md) |
-| 43 % | Detecciones de persona que quedan sin juzgar en obra real | [SEG-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/SEG-01/README.md) |
-| 0,551 | mAP50 del perfil operativo en 6.477 imágenes | [IMG-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-01/README.md) |
-| 0,525 · 0,442 · 0,426 | Lo mismo con los otros tres modelos | [IMG-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-02/README.md) · [IMG-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-03/README.md) · [IMG-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-05/README.md) |
-| 0,408 contra 0,189 | Deducir la falta de casco o pedirla, en fotos de obra (F1) | [PER-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PER-01/README.md) |
-| 14 de 17 y 2 de 6 | Faltas de casco y de chaleco que avisó en vivo | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| 214 y 288 ms | De la captura de un cuadro a su resultado, en vivo: lo típico, y lo que no superan 95 de cada 100 (p50 y p95) | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| 22,9 ms | De la alerta confirmada a la entrega del aviso (p95) | [DIST-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
-| 2 de 4 | Ritmos en que es firme la ventaja de seguir a cada persona | [DEN-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-07/README.md) |
-| 0,045 y 0,091 | AP50 de la cabeza descubierta después de cada ajuste fino | [El ajuste fino](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/README.md) |
+| 0,841 | F1 de las alertas del rodaje, mirando la escena: 29 de 33 y 7 falsas alarmas | [ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md) |
+| 0,955 | Lo mismo, siguiendo a cada persona: 32 de 33 y 2 falsas alarmas | [ALR-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
+| 0,676 · 0,374 · 0,356 | F1 del rodaje, mirando la escena, con los otros tres modelos | [ALR-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-03/README.md) · [ALR-11](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-11/README.md) · [ALR-15](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-15/README.md) |
+| 0,162 | F1 del rodaje si se pide la infracción directamente | [ALR-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-04/README.md) |
+| 26 | Falsas alarmas en obra real, mirando la escena | [ALR-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-07/README.md) |
+| 137 | Falsas alarmas en obra real, siguiendo a cada persona, y la causa de cada una | [ALR-08](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-08/README.md) · [ERR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ERR-01/README.md) |
+| 43 % | Detecciones de persona que quedan sin juzgar en obra real | [SEG-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/SEG-01/README.md) |
+| 0,551 | mAP50 del perfil operativo en 6.477 imágenes | [IMG-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-01/README.md) |
+| 0,525 · 0,442 · 0,426 | Lo mismo con los otros tres modelos | [IMG-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-02/README.md) · [IMG-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-03/README.md) · [IMG-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-05/README.md) |
+| 0,408 contra 0,189 | Deducir la falta de casco o pedirla, en fotos de obra (F1) | [PER-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PER-01/README.md) |
+| 14 de 17 y 2 de 6 | Faltas de casco y de chaleco que avisó en vivo | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| 214 y 288 ms | De la captura de un cuadro a su resultado, en vivo: lo típico, y lo que no superan 95 de cada 100 (p50 y p95) | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| 22,9 ms | De la alerta confirmada a la entrega del aviso (p95) | [DIST-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
+| 2 de 4 | Ritmos en que es firme la ventaja de seguir a cada persona | [DEN-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-07/README.md) |
+| 0,045 y 0,091 | AP50 de la cabeza descubierta después de cada ajuste fino | [El ajuste fino](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/finetuning/README.md) |
 
 ## De una tabla del informe a su prueba
 
@@ -55,12 +55,12 @@ Las que más se citan. Cada enlace lleva a la página de la prueba, con todos su
 | 52 | Deducir la falta o pedirla, persona por persona | PER-01 a PER-03 |
 | 53 | Alertas por episodio en el rodaje y, en el texto que la sigue, en obra real | ALR-01 a ALR-07 · ALR-11 · ALR-15 |
 | 54 | El camino en vivo: ritmo, demoras y entrega del aviso | DEN-01 a DEN-07 · DIST-01 · RT-01 a RT-10 |
-| 55 | El ajuste fino | [Sus dos tramos](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/README.md), de la etapa de desarrollo |
+| 55 | El ajuste fino | [Sus dos tramos](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/finetuning/README.md), de la etapa de desarrollo |
 | B.1 y B.3 | El equipo y el despliegue | PLAT-01 |
 | B.6 | Los pesos de los modelos | INT-03 |
 
 Cada código, con su enlace, está en
-[la misma tabla del índice de resultados](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/README.md#de-una-tabla-del-informe-a-la-prueba).
+[la misma tabla del índice de resultados](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/README.md#de-una-tabla-del-informe-a-la-prueba).
 Los números de tabla son los de la última versión del informe. Si una cifra que leíste ahí no es la que
 encontrás acá, es de antes de la campaña final: [qué cambió y por qué](../resultados/README.md#qué-cambió-desde-la-etapa-de-desarrollo).
 

@@ -8,10 +8,10 @@ corre aparte y se puede probar, cambiar o reemplazar sin tocar a los otros.
 
 | Servicio | Puerto | Hace | No hace |
 |---|---|---|---|
-| **Plano de medios** · [`e-ovrt_media-plane`](https://github.com/simonll4/e-ovrt_media-plane) | `:8080` | Recibe imágenes, video grabado, una cámara IP (RTSP) o una OAK-D, busca lo que se le escribió y publica las detecciones de cada cuadro | No conoce los riesgos ni emite alertas |
+| **Plano de medios** · [`e-ovrt-vdp-media-plane`](https://github.com/simonll4/e-ovrt-vdp-media-plane) | `:8080` | Recibe imágenes, video grabado, una cámara IP (RTSP) o una OAK-D, busca lo que se le escribió y publica las detecciones de cada cuadro | No conoce los riesgos ni emite alertas |
 | **Plano de control** · [`e-ovrt_control-plane`](https://github.com/Pandulc/e-ovrt_control-plane) | `:8081` | Ve a quién le falta el casco o el chaleco, espera a que la falta se sostenga y confirma la alerta. Puede seguir a cada persona | No mira el video ni avisa a nadie |
-| **Distribución** · [`e-ovrt_alert-distribution`](https://github.com/simonll4/e-ovrt_alert-distribution) | `:8082` | Recibe las alertas confirmadas, decide si corresponde avisar y las publica por MQTT, sin repetir | No crea alertas ni cambia su gravedad |
-| **Consola web** · [`webconsole/`](https://github.com/simonll4/e-ovrt_experimental-setup/tree/main/webconsole) | `:8090` | Configura, lanza y muestra. Guarda lo necesario para repetir cada experimento | No escucha los canales internos |
+| **Distribución** · [`e-ovrt-vdp-alert-distribution`](https://github.com/simonll4/e-ovrt-vdp-alert-distribution) | `:8082` | Recibe las alertas confirmadas, decide si corresponde avisar y las publica por MQTT, sin repetir | No crea alertas ni cambia su gravedad |
+| **Consola web** · [`webconsole/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/tree/main/webconsole) | `:8090` | Configura, lanza y muestra. Guarda lo necesario para repetir cada experimento | No escucha los canales internos |
 
 ## Cómo se conectan
 
@@ -38,7 +38,7 @@ listos. El modelo se carga una sola vez, al arrancar el plano de medios, y no en
 El modelo corre en la GPU con PyTorch, en media precisión y tal como se publica. El video de la cámara IP y los clips
 se decodifican por software. No se usaron ONNX Runtime, TensorRT ni NVDEC, que podrían acelerarlo: cuánto, no se
 midió. El detalle está en
-[«Con qué se ejecuta»](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/architecture.md#con-qué-se-ejecuta).
+[«Con qué se ejecuta»](https://github.com/simonll4/e-ovrt-vdp-media-plane/blob/main/docs/architecture.md#con-qué-se-ejecuta).
 
 ## Lo que intercambian
 
@@ -54,9 +54,9 @@ Los servicios se entienden por formatos de datos con versión, no por acuerdos i
 Los cambios solo agregan: quien emite puede sumar un campo sin romper a quien lee, y quien lee
 tolera los que todavía no conoce.
 
-Cómo se ve cada uno, con un ejemplo real: [una detección](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/contracts.md#el-evento) ·
+Cómo se ve cada uno, con un ejemplo real: [una detección](https://github.com/simonll4/e-ovrt-vdp-media-plane/blob/main/docs/contracts.md#el-evento) ·
 [una alerta](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/docs/contracts.md#la-alerta) ·
-[un aviso](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/docs/04-contratos-y-artefactos.md).
+[un aviso](https://github.com/simonll4/e-ovrt-vdp-alert-distribution/blob/main/docs/04-contratos-y-artefactos.md).
 
 ## Qué se puede cambiar, y qué hay que tocar
 
@@ -64,13 +64,13 @@ El modelo es una pieza más: se cambia sin tocar las reglas, y las reglas se cam
 
 | Para | Qué se toca | Cómo |
 |---|---|---|
-| usar otra variante de un modelo que ya está | un archivo de configuración | [Agregar un modelo](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/architecture.md#agregar-un-modelo) |
+| usar otra variante de un modelo que ya está | un archivo de configuración | [Agregar un modelo](https://github.com/simonll4/e-ovrt-vdp-media-plane/blob/main/docs/architecture.md#agregar-un-modelo) |
 | sumar otra familia de modelos | un adaptador: una clase que recibe la imagen y devuelve, por cada objeto, qué es, con cuánta confianza y dónde está | en la misma página |
-| buscar otro objeto | la lista de palabras, sin entrenar nada. Hay que probar cada palabra: [no todas funcionan](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/EXT-01/README.md) | [Las palabras de una corrida](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/usage.md#las-palabras) |
+| buscar otro objeto | la lista de palabras, sin entrenar nada. Hay que probar cada palabra: [no todas funcionan](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/EXT-01/README.md) | [Las palabras de una corrida](https://github.com/simonll4/e-ovrt-vdp-media-plane/blob/main/docs/usage.md#las-palabras) |
 | vigilar otra falta del mismo tipo, por ejemplo guantes | una regla más, en un archivo YAML | [Agregar una condición](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/docs/architecture.md#agregar-una-condición) |
 | vigilar un riesgo de otro tipo, por ejemplo entrar a una zona | un evaluador nuevo en el plano de control. No está hecho | en la misma página |
-| sumar un dato a cada detección: velocidad, postura, máscara | un campo opcional en el evento, y declararlo en la regla que lo use. No está hecho | Los tres tramos: [al evento](https://github.com/simonll4/e-ovrt_media-plane/blob/main/docs/contracts.md#cómo-sumar-un-dato-al-evento), [a la regla](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/docs/contracts.md#cómo-usar-un-dato-nuevo-del-evento) y [al aviso](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/docs/04-contratos-y-artefactos.md#cómo-sumar-un-dato-al-aviso) |
-| avisar por otro medio, por ejemplo un correo | un canal nuevo en la distribución. No está hecho | [Agregar un canal](https://github.com/simonll4/e-ovrt_alert-distribution/blob/main/docs/02-arquitectura.md#agregar-un-canal) |
+| sumar un dato a cada detección: velocidad, postura, máscara | un campo opcional en el evento, y declararlo en la regla que lo use. No está hecho | Los tres tramos: [al evento](https://github.com/simonll4/e-ovrt-vdp-media-plane/blob/main/docs/contracts.md#cómo-sumar-un-dato-al-evento), [a la regla](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/docs/contracts.md#cómo-usar-un-dato-nuevo-del-evento) y [al aviso](https://github.com/simonll4/e-ovrt-vdp-alert-distribution/blob/main/docs/04-contratos-y-artefactos.md#cómo-sumar-un-dato-al-aviso) |
+| avisar por otro medio, por ejemplo un correo | un canal nuevo en la distribución. No está hecho | [Agregar un canal](https://github.com/simonll4/e-ovrt-vdp-alert-distribution/blob/main/docs/02-arquitectura.md#agregar-un-canal) |
 
 Se probaron las tres primeras: cuatro modelos de dos familias, y dos objetos que el proyecto nunca había buscado.
 
@@ -79,7 +79,7 @@ Se probaron las tres primeras: cuatro modelos de dos familias, y dos objetos que
 **Por archivo.** El plano de medios escribe `detections.jsonl` y el plano de control lo lee después.
 **Por bus de mensajes** (ZeroMQ, con los datos en msgpack), cuando los dos corren a la vez. En los
 dos casos el archivo es la fuente de verdad: una corrida en vivo se puede volver a evaluar después,
-y [da lo mismo](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-02/README.md).
+y [da lo mismo](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-02/README.md).
 Cuándo se usa cada una está en [4 · Dos escenarios](04-escenarios-dbe-ebe.md).
 
 ## Levantarla entera
@@ -87,12 +87,12 @@ Cuándo se usa cada una está en [4 · Dos escenarios](04-escenarios-dbe-ebe.md)
 Un solo archivo de Docker Compose describe los 13 contenedores: la consola, el plano de control, la
 distribución, el servidor MQTT y nueve instancias del plano de medios, una por configuración del
 modelo, que la consola prende y apaga. Así corrió la campaña final, y el registro de ese equipo está
-en [PLAT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PLAT-01/README.md).
+en [PLAT-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PLAT-01/README.md).
 
 La regla que la hace portable: la consola, el plano de control y la distribución ven la carpeta de
 trabajo en la misma ruta que la máquina donde corren, porque se pasan rutas de archivos y no los
 archivos. Los pasos están en
-[`infra/platform/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/infra/platform/README.md).
+[`infra/platform/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/infra/platform/README.md).
 
 ---
 

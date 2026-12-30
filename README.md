@@ -132,10 +132,10 @@ cinco páginas cortas, desde el problema hasta el método:
 
 | En el dibujo | Cómo se llama en el código | Repositorio | Qué hace |
 |---|---|---|---|
-| **1 y 2** · Cámara y detección | plano de medios | [e-ovrt_media-plane](https://github.com/simonll4/e-ovrt_media-plane) | Recibe video o imágenes y detecta personas, cascos y chalecos |
+| **1 y 2** · Cámara y detección | plano de medios | [e-ovrt-vdp-media-plane](https://github.com/simonll4/e-ovrt-vdp-media-plane) | Recibe video o imágenes y detecta personas, cascos y chalecos |
 | **3** · Reglas | plano de control | [e-ovrt_control-plane](https://github.com/Pandulc/e-ovrt_control-plane) | Aplica las reglas y confirma la alerta cuando la falta se sostiene |
-| **4** · Aviso | distribución | [e-ovrt_alert-distribution](https://github.com/simonll4/e-ovrt_alert-distribution) | Entrega cada alerta confirmada por MQTT |
-| **Consola web** | `webconsole/` | [e-ovrt_experimental-setup](https://github.com/simonll4/e-ovrt_experimental-setup) | La consola y, además, los experimentos, los resultados y el despliegue de la plataforma completa |
+| **4** · Aviso | distribución | [e-ovrt-vdp-alert-distribution](https://github.com/simonll4/e-ovrt-vdp-alert-distribution) | Entrega cada alerta confirmada por MQTT |
+| **Consola web** | `webconsole/` | [e-ovrt-vdp-experimental-setup](https://github.com/simonll4/e-ovrt-vdp-experimental-setup) | La consola y, además, los experimentos, los resultados y el despliegue de la plataforma completa |
 | — | — | [e-ovrt_datasets](https://github.com/Pandulc/e-ovrt_datasets) | Los datos: bancos de evaluación, anotaciones de referencia y los scripts que los arman |
 | — | — | **[e-ovrt-vdp](https://github.com/simonll4/e-ovrt-vdp)** | **La portada: qué es el proyecto, cómo funciona y qué resultados dio** ← este repositorio |
 
@@ -170,7 +170,7 @@ La carpeta no es pública. Para entrar hay que abrir el enlace con una cuenta de
 | `5-datos-de-campana/` | los datos crudos de las campañas de medición de la etapa de desarrollo |
 
 La carpeta se armó antes de la campaña final. Lo que verifica los resultados finales está en git:
-[una carpeta por prueba](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/README.md#las-55-pruebas),
+[una carpeta por prueba](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/README.md#las-55-pruebas),
 con lo que se escribió antes, lo que dio y con qué corrió.
 
 **Lo que no está, a propósito:**

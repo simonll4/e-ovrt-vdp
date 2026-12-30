@@ -34,7 +34,7 @@ sha256sum -c --quiet clip_bench.sha256        # no muestra nada: ninguna anotaci
 Otras huellas: las de las tres fuentes del banco de imágenes están en su
 [manifiesto de composición](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/processed/coco/bench/curated/bench_v3_manifest.json),
 y las de los 33 archivos de los modelos (los pesos y su configuración), en
-[INT-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/INT-03/README.md).
+[INT-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/INT-03/README.md).
 
 ## 2. Cada material, y dónde está
 
@@ -43,14 +43,14 @@ Los nombres son los del Anexo E del informe (Tabla E.1).
 | Material | Qué archivos son | Cómo se comprueba |
 |---|---|---|
 | **Banco de imágenes** | [La carpeta del banco](https://github.com/Pandulc/e-ovrt_datasets/tree/main/datasets/processed/coco/bench/curated) y [su ficha](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/registry/bench_v3.md), con la procedencia de cada fuente | La huella de arriba. [El programa que lo arma](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/scripts/curate/build_bench_v3.py) vuelve a dar el mismo archivo |
-| **Vocabulario**: las palabras que se le escriben al modelo | [`prompts/`](https://github.com/simonll4/e-ovrt_experimental-setup/tree/main/prompts): `cr01_cr02_v2_short` (clips y vivo), `cr01_cr02_bench_v2` (imágenes), `eind_v1` y `edir_v1` (deducir o pedir la falta) | Lo identifica su contenido, no su nombre |
+| **Vocabulario**: las palabras que se le escriben al modelo | [`prompts/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/tree/main/prompts): `cr01_cr02_v2_short` (clips y vivo), `cr01_cr02_bench_v2` (imágenes), `eind_v1` y `edir_v1` (deducir o pedir la falta) | Lo identifica su contenido, no su nombre |
 | **Banco temporal**: los 47 clips | [`clip_bench/`](https://github.com/Pandulc/e-ovrt_datasets/tree/main/datasets/processed/clip_bench): los episodios (`gt/`), las anotaciones (`annotations/`) y las fichas (`meta/`) | La huella de arriba. Los 34 clips propios se piden (§4); los 13 de internet están [en su fuente](material-de-video.md#obra-real-13-clips-de-internet) |
 | **Reglas** | [`cr01_cr02_v2.yaml`](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/configs/patterns/cr01_cr02_v2.yaml), por escena, y [`cr01_cr02_v2_subject.yaml`](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/configs/patterns/cr01_cr02_v2_subject.yaml), por sujeto | Cada prueba guarda la configuración con que corrió |
-| **Lo que se escribió antes de medir** | [`experiments/evidencia/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/experiments/evidencia/README.md): una carpeta por prueba, con lo que se esperaba | La fecha del commit, en la página de cada prueba |
-| **Resultados finales** | [`results/gen2/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/README.md#qué-hay-en-cada-carpeta): una carpeta por prueba, con sus métricas, la evaluación de cada clip, la configuración, los comandos y el equipo. [Las mismas cifras en tablas](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/tablas/README.md), para abrir con una planilla | Las páginas se vuelven a generar desde esos archivos con un comando, que avisa si algo no coincide |
-| **Resultados de la etapa de desarrollo** | [Su índice](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/index.md), y [el resumen de este repositorio](../resultados/etapa-de-desarrollo.md) | Cada tabla enlaza sus archivos |
-| **Ajuste fino** | [`finetuning/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/README.md): recetas, criterios escritos antes y decisiones | La evaluación de cada tramo está en git; los modelos ajustados se piden (§4) |
-| **La plataforma empaquetada** | [`infra/platform/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/infra/platform/README.md): los 13 servicios en contenedores | [PLAT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PLAT-01/README.md) registra que se levanta, y la huella de cada imagen |
+| **Lo que se escribió antes de medir** | [`experiments/evidencia/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/experiments/evidencia/README.md): una carpeta por prueba, con lo que se esperaba | La fecha del commit, en la página de cada prueba |
+| **Resultados finales** | [`results/gen2/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/README.md#qué-hay-en-cada-carpeta): una carpeta por prueba, con sus métricas, la evaluación de cada clip, la configuración, los comandos y el equipo. [Las mismas cifras en tablas](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/tablas/README.md), para abrir con una planilla | Las páginas se vuelven a generar desde esos archivos con un comando, que avisa si algo no coincide |
+| **Resultados de la etapa de desarrollo** | [Su índice](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/index.md), y [el resumen de este repositorio](../resultados/etapa-de-desarrollo.md) | Cada tabla enlaza sus archivos |
+| **Ajuste fino** | [`finetuning/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/finetuning/README.md): recetas, criterios escritos antes y decisiones | La evaluación de cada tramo está en git; los modelos ajustados se piden (§4) |
+| **La plataforma empaquetada** | [`infra/platform/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/infra/platform/README.md): los 13 servicios en contenedores | [PLAT-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PLAT-01/README.md) registra que se levanta, y la huella de cada imagen |
 | **Procedencia y licencias** | [`license_registry.md`](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/registry/license_registry.md) y [`download_log.md`](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets/registry/download_log.md) | Es lo que declara el Anexo F |
 
 **Lo que todavía no está publicado:** las corridas completas de la campaña final, con lo que se detectó en
@@ -60,11 +60,11 @@ cada cuadro. Las conserva el equipo. En git está lo que sale de ellas y con qu�
 
 | Qué | Dónde están los pasos |
 |---|---|
-| Comprobar que las páginas de resultados salen de la evidencia guardada | [`e-ovrt_experimental-setup`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/README.md#probarlo) |
+| Comprobar que las páginas de resultados salen de la evidencia guardada | [`e-ovrt-vdp-experimental-setup`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/README.md#probarlo) |
 | Volver a calcular los episodios de un clip, o rearmar el banco de imágenes | [`e-ovrt_datasets`](https://github.com/Pandulc/e-ovrt_datasets/blob/main/README.md#probarlo) |
-| Detectar sobre imágenes o video | [`e-ovrt_media-plane`](https://github.com/simonll4/e-ovrt_media-plane/blob/main/README.md#probarlo) |
+| Detectar sobre imágenes o video | [`e-ovrt-vdp-media-plane`](https://github.com/simonll4/e-ovrt-vdp-media-plane/blob/main/README.md#probarlo) |
 | Aplicar las reglas a unas detecciones y evaluar las alertas | [`e-ovrt_control-plane`](https://github.com/Pandulc/e-ovrt_control-plane/blob/main/README.md#probarlo) |
-| Levantar la plataforma completa y correr un clip de punta a punta | [`infra/platform/`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/infra/platform/README.md) |
+| Levantar la plataforma completa y correr un clip de punta a punta | [`infra/platform/`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/infra/platform/README.md) |
 
 ## 4. Evidencia con acceso autorizado
 

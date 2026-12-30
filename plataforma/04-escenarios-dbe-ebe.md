@@ -49,7 +49,7 @@ detector puede analizar. Tiene un costo: con menos cuadros hay menos evidencia, 
 
 Ese costo se midió salteando cuadros con un paso fijo, por ejemplo uno de cada 7. No es igual que perderlos
 porque el detector no da abasto, que deja huecos desparejos. Lo comprobamos aparte y
-[el resultado casi no cambia](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-01/README.md#los-números).
+[el resultado casi no cambia](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-01/README.md#los-números).
 
 **Cuadros por segundo no es lo mismo que demora.** Analizar 5 por segundo no quiere decir que cada uno tarde
 un quinto de segundo: mientras se analiza uno, el siguiente ya viene en camino o está en la cola. En la
@@ -57,9 +57,9 @@ tabla, lo que tarda cada cuadro es de la captura al resultado, y 95 de cada 100 
 
 | Modelo y cámara | Analiza por segundo | Tarda cada cuadro | Prueba |
 |---|---|---|---|
-| YOLOE-26s, a 5 por segundo | 5,00 | 148 milésimas | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| Grounding DINO tiny, a 5 | 5,00 | 274 milésimas | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| Grounding DINO tiny, a 15 | 5,70 | 416 milésimas | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| YOLOE-26s, a 5 por segundo | 5,00 | 148 milésimas | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| Grounding DINO tiny, a 5 | 5,00 | 274 milésimas | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| Grounding DINO tiny, a 15 | 5,70 | 416 milésimas | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
 
 Los dos primeros analizan la misma cantidad y uno tarda casi el doble. El tercero analiza un poco más que el
 segundo, pero cada cuadro tarda más, porque espera su turno. Por eso las dos cosas se miden por separado.
@@ -79,7 +79,7 @@ es de casco, o 7 si es de chaleco. Los otros tramos se miden en milésimas.
 **Por qué la latencia por cuadro termina en el detector.** Porque mide cuánto cuesta *ver* un cuadro, que es lo
 que cambia con el modelo, el tamaño de la imagen y la placa de video. La regla va aparte: no decide sobre un
 cuadro, sino sobre varios segundos. Y lo que tarda en evaluarse casi no pesa: menos de media milésima de segundo
-en 95 de cada 100 cuadros ([RT-10](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-10/evals/paridad.json)). Lo que se nota es la espera de 4 o 7 segundos, que es a propósito.
+en 95 de cada 100 cuadros ([RT-10](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-10/evals/paridad.json)). Lo que se nota es la espera de 4 o 7 segundos, que es a propósito.
 
 El nombre viene de *Glass-to-Algorithm*, pero no mide lo mismo que en la bibliografía. En el
 [artículo que lo define](https://doi.org/10.1109/TMM.2017.2726189) va desde el lente de la cámara hasta que la

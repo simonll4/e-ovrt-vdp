@@ -22,10 +22,10 @@ Si viste una cifra distinta en otro lado, puede ser de la etapa anterior:
 
 | Dónde se probó | En qué acertó | En qué falló | Pruebas |
 |---|---|---|---|
-| **El rodaje**: 34 clips actuados con un guion, casi siempre con una persona. Hay 33 infracciones que avisar | Avisó 29 mirando la escena y 32 siguiendo a cada persona. Ninguna falsa alarma en los 4 clips donde no pasa nada | 7 y 2 falsas alarmas en los otros 30 clips. Además, cada lectura repitió 8 avisos ya dados | [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md) · [ALR-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
-| **En vivo**: 23 tomas con guion, una cámara a 5 cuadros por segundo | 16 salieron como decía el guion. Avisó la falta de casco en 14 de 17 | Avisó la falta de chaleco solo en 2 de 6 | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| **Obra real**: 13 clips de internet, 11 de ellos sin nada que avisar (14 minutos) | Avisó 1 de las 2 infracciones | En esos 11 clips, 26 falsas alarmas mirando la escena y 137 siguiendo a cada persona | [ALR-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-07/README.md) · [ALR-08](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-08/README.md) |
-| **Imágenes sueltas**: 6.477 fotos de tres fuentes | Encuentra bien personas (0,78 de 1) y cascos (0,74) | Chalecos, a medias (0,55). Cabezas descubiertas, mal (0,13) | [IMG-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-01/README.md) |
+| **El rodaje**: 34 clips actuados con un guion, casi siempre con una persona. Hay 33 infracciones que avisar | Avisó 29 mirando la escena y 32 siguiendo a cada persona. Ninguna falsa alarma en los 4 clips donde no pasa nada | 7 y 2 falsas alarmas en los otros 30 clips. Además, cada lectura repitió 8 avisos ya dados | [ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md) · [ALR-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
+| **En vivo**: 23 tomas con guion, una cámara a 5 cuadros por segundo | 16 salieron como decía el guion. Avisó la falta de casco en 14 de 17 | Avisó la falta de chaleco solo en 2 de 6 | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| **Obra real**: 13 clips de internet, 11 de ellos sin nada que avisar (14 minutos) | Avisó 1 de las 2 infracciones | En esos 11 clips, 26 falsas alarmas mirando la escena y 137 siguiendo a cada persona | [ALR-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-07/README.md) · [ALR-08](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-08/README.md) |
+| **Imágenes sueltas**: 6.477 fotos de tres fuentes | Encuentra bien personas (0,78 de 1) y cascos (0,74) | Chalecos, a medias (0,55). Cabezas descubiertas, mal (0,13) | [IMG-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-01/README.md) |
 
 **Para leer los números.** *Recall*: de lo que había que avisar, qué parte se avisó. *Precisión*:
 de lo que se avisó, qué parte era cierto. *F1* junta las dos, de 0 a 1. *Por escena*: el sistema
@@ -44,13 +44,13 @@ cualquier corrida en vivo se puede volver a evaluar después.
 
 | Qué se comprobó | Resultado | Prueba |
 |---|---|---|
-| La plataforma completa se levanta en contenedores | Sí, con todos los servicios arriba y el detector listo | [PLAT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PLAT-01/README.md) |
-| Eventos perdidos entre los servicios, en las corridas de control en vivo | 0 | [RT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-02/README.md) · [RT-10](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-10/README.md) |
-| Volver a evaluar lo grabado, comparado con el vivo | Las mismas alertas | [RT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-02/README.md) · [RT-10](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-10/README.md) |
-| Cuánto tarda en salir el aviso, una vez confirmada la alerta | 22,9 milésimas de segundo o menos en 95 de cada 100 entregas | [DIST-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
+| La plataforma completa se levanta en contenedores | Sí, con todos los servicios arriba y el detector listo | [PLAT-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PLAT-01/README.md) |
+| Eventos perdidos entre los servicios, en las corridas de control en vivo | 0 | [RT-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-02/README.md) · [RT-10](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-10/README.md) |
+| Volver a evaluar lo grabado, comparado con el vivo | Las mismas alertas | [RT-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-02/README.md) · [RT-10](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-10/README.md) |
+| Cuánto tarda en salir el aviso, una vez confirmada la alerta | 22,9 milésimas de segundo o menos en 95 de cada 100 entregas | [DIST-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
 
 Se probó con cuatro modelos y **ninguno gana en todo**. Escenario por escenario:
-[la comparación completa](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/preguntas/que-se-construyo.md#los-cuatro-modelos-escenario-por-escenario).
+[la comparación completa](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/preguntas/que-se-construyo.md#los-cuatro-modelos-escenario-por-escenario).
 
 ## 2. ¿Qué detecta un modelo sin entrenar?
 
@@ -61,10 +61,10 @@ El promedio de las cuatro columnas es el mAP50.
 
 | Modelo | Promedio | Persona | Casco | Chaleco | Cabeza descubierta | Prueba |
 |---|---|---|---|---|---|---|
-| **Grounding DINO tiny**, el perfil operativo | **0,551** | 0,784 | 0,735 | 0,551 | 0,132 | [IMG-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-01/README.md) |
-| Grounding DINO base | 0,525 | 0,707 | 0,420 | 0,577 | 0,396 | [IMG-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-02/README.md) |
-| YOLOE-26x | 0,442 | 0,784 | 0,742 | 0,241 | 0,000 | [IMG-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-03/README.md) |
-| YOLOE-26s | 0,426 | 0,721 | 0,654 | 0,328 | 0,000 | [IMG-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/IMG-05/README.md) |
+| **Grounding DINO tiny**, el perfil operativo | **0,551** | 0,784 | 0,735 | 0,551 | 0,132 | [IMG-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-01/README.md) |
+| Grounding DINO base | 0,525 | 0,707 | 0,420 | 0,577 | 0,396 | [IMG-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-02/README.md) |
+| YOLOE-26x | 0,442 | 0,784 | 0,742 | 0,241 | 0,000 | [IMG-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-03/README.md) |
+| YOLOE-26s | 0,426 | 0,721 | 0,654 | 0,328 | 0,000 | [IMG-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/IMG-05/README.md) |
 
 - Una diferencia de dos o tres centésimas no alcanza para decir cuál es mejor. La ventaja de
   Grounding DINO base en cabezas descubiertas sale de una sola de las dos fuentes que las anotan, SHEL5K. Para
@@ -72,9 +72,9 @@ El promedio de las cuatro columnas es el mAP50.
   incluye. Cuánto pesó no se midió.
 - Algo nuevo se agrega escribiendo la palabra, sin entrenar nada: «maquinaria» sale con 0,66. Pero
   hay que probar cada palabra: «vehículo» casi no sale, 0,03
-  ([EXT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/EXT-01/README.md)).
+  ([EXT-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/EXT-01/README.md)).
 
-[La respuesta completa, clase por clase y fuente por fuente](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/preguntas/que-detecta.md)
+[La respuesta completa, clase por clase y fuente por fuente](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/preguntas/que-detecta.md)
 
 ## 3. ¿Cómo conviene expresar la infracción?
 
@@ -83,26 +83,26 @@ cada una. O **pedirla directamente**: escribirle al modelo «persona sin casco»
 
 | Dónde se comparó | Deducir lo que falta | Pedirlo directamente | Prueba |
 |---|---|---|---|
-| Falta de casco, fotos de cascos y cabezas (SHEL5K) | **0,546** | 0,188 | [PER-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PER-01/README.md) |
-| Falta de casco, fotos de obra | **0,408** | 0,189 | [PER-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PER-01/README.md) |
-| Falta de chaleco, fotos de obra | 0,479 | 0,418 | [PER-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PER-01/README.md) |
-| Alertas en el rodaje, por escena | **0,841** | 0,162 | [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md) · [ALR-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-04/README.md) |
+| Falta de casco, fotos de cascos y cabezas (SHEL5K) | **0,546** | 0,188 | [PER-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PER-01/README.md) |
+| Falta de casco, fotos de obra | **0,408** | 0,189 | [PER-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PER-01/README.md) |
+| Falta de chaleco, fotos de obra | 0,479 | 0,418 | [PER-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PER-01/README.md) |
+| Alertas en el rodaje, por escena | **0,841** | 0,162 | [ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md) · [ALR-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-04/README.md) |
 
 - Para la falta de casco conviene deducir, y se repite con el modelo más grande de la misma familia
-  ([PER-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PER-02/README.md)). Para el
+  ([PER-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PER-02/README.md)). Para el
   chaleco la diferencia es chica y la comparación quedó abierta.
 - Lo que mejor lo muestra es SHEL5K. En las fotos de obra la diferencia va para el mismo lado, pero son solo 28
   personas sin casco, 11 de ellas en fotos que no son de obra: con tan pocas, no alcanza para asegurarla.
 - La última fila junta las dos faltas, y con el chaleco la forma directa no se llegó a probar
   ([por qué](#4-qué-agrega-la-plataforma-sobre-la-detección)).
 - Sumar las dos formas tampoco mejora
-  ([ALR-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-05/README.md)): la directa
+  ([ALR-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-05/README.md)): la directa
   marca sin casco a personas que lo tienen puesto, y eso tapa la alerta verdadera.
 - Mirar un solo cuadro no alcanza en video de obra real: de cada 100 veces que marcó a alguien sin
   casco, unas 2 eran ciertas
-  ([PER-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/PER-03/README.md)).
+  ([PER-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PER-03/README.md)).
 
-[La respuesta completa](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/preguntas/como-expresar.md)
+[La respuesta completa](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/preguntas/como-expresar.md)
 
 ## 4. ¿Qué agrega la plataforma sobre la detección?
 
@@ -112,17 +112,17 @@ La tabla cuenta alertas sobre las 33 infracciones del rodaje.
 
 | Qué se probó | Detectó, de 33 | Falsas alarmas en los 30 clips con infracción | Y en los 4 sin infracción | F1 | Prueba |
 |---|---|---|---|---|---|
-| **Perfil operativo, por escena** | **29** | **7** | **0** | **0,841** | [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md) |
-| **Perfil operativo, por sujeto** | **32** | **2** | **0** | **0,955** | [ALR-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
-| Grounding DINO base, por escena | 24 | 14 | 0 | 0,676 | [ALR-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-03/README.md) |
-| Grounding DINO base, por sujeto | 30 | 5 | 0 | 0,882 | [ALR-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-03/README.md) |
-| YOLOE-26s, por escena | 17 | 41 | 7 | 0,374 | [ALR-11](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-11/README.md) |
-| YOLOE-26s, por sujeto | 23 | 37 | 8 | 0,495 | [ALR-11](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-11/README.md) |
-| YOLOE-26x, por escena | 16 | 41 | 6 | 0,356 | [ALR-15](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-15/README.md) |
-| YOLOE-26x, por sujeto | 20 | 42 | 7 | 0,421 | [ALR-15](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-15/README.md) |
-| Pedir la infracción directamente | 6 | 35 | 2 | 0,162 | [ALR-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-04/README.md) |
-| Sumar las dos formas | 13 | 34 | 2 | 0,325 | [ALR-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-05/README.md) |
-| Buscar cabezas descubiertas | 13 | 24 | 1 | 0,371 | [ALR-06](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-06/README.md) |
+| **Perfil operativo, por escena** | **29** | **7** | **0** | **0,841** | [ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md) |
+| **Perfil operativo, por sujeto** | **32** | **2** | **0** | **0,955** | [ALR-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
+| Grounding DINO base, por escena | 24 | 14 | 0 | 0,676 | [ALR-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-03/README.md) |
+| Grounding DINO base, por sujeto | 30 | 5 | 0 | 0,882 | [ALR-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-03/README.md) |
+| YOLOE-26s, por escena | 17 | 41 | 7 | 0,374 | [ALR-11](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-11/README.md) |
+| YOLOE-26s, por sujeto | 23 | 37 | 8 | 0,495 | [ALR-11](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-11/README.md) |
+| YOLOE-26x, por escena | 16 | 41 | 6 | 0,356 | [ALR-15](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-15/README.md) |
+| YOLOE-26x, por sujeto | 20 | 42 | 7 | 0,421 | [ALR-15](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-15/README.md) |
+| Pedir la infracción directamente | 6 | 35 | 2 | 0,162 | [ALR-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-04/README.md) |
+| Sumar las dos formas | 13 | 34 | 2 | 0,325 | [ALR-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-05/README.md) |
+| Buscar cabezas descubiertas | 13 | 24 | 1 | 0,371 | [ALR-06](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-06/README.md) |
 
 Las tres últimas filas son por escena, y ninguna de esas formas se puso a prueba con el chaleco, que son 7 de
 las 33 infracciones:
@@ -137,12 +137,12 @@ sin infracción, que van aparte. Además:
 
 - Seguir a cada persona suma por dos motivos parecidos: lleva la cuenta de cada identidad por
   separado, y no juzga a quien se ve con poca confianza
-  ([DEN-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-07/README.md)).
+  ([DEN-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-07/README.md)).
 - Una regla más exigente para dar por puesto el casco o el chaleco empeora el resultado. Pide más
   confianza y, para el casco, mira además una zona más chica de la cabeza
-  ([ALR-13](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-13/README.md)).
+  ([ALR-13](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-13/README.md)).
 
-[La respuesta completa](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/preguntas/que-agrega.md)
+[La respuesta completa](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/preguntas/que-agrega.md)
 
 ## 5. ¿Funciona en vivo?
 
@@ -155,10 +155,10 @@ es una serie de tomas con guion, con el perfil operativo.
 
 | Qué se probó | Tomas como el guion | Avisó sin casco, cuando correspondía | Avisó sin chaleco, cuando correspondía | Prueba |
 |---|---|---|---|---|
-| La cámara de la demostración, a 5 cuadros por segundo | 16 de 23 | 14 de 17 | 2 de 6 | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| Una cámara IP común, en sus dos calidades de video | 7 de 8 | 3 de 3 | 3 de 3 | [RT-06](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-06/README.md) |
-| Otro chaleco, amarillo y sin bandas reflectantes | 2 de 9 | 6 de 6 | 0 de 7 | [RT-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-07/README.md) |
-| Ese mismo chaleco, con la cámara IP | 3 de 6 | 3 de 3 | 0 de 3 | [RT-08](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-08/README.md) |
+| La cámara de la demostración, a 5 cuadros por segundo | 16 de 23 | 14 de 17 | 2 de 6 | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| Una cámara IP común, en sus dos calidades de video | 7 de 8 | 3 de 3 | 3 de 3 | [RT-06](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-06/README.md) |
+| Otro chaleco, amarillo y sin bandas reflectantes | 2 de 9 | 6 de 6 | 0 de 7 | [RT-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-07/README.md) |
+| Ese mismo chaleco, con la cámara IP | 3 de 6 | 3 de 3 | 0 de 3 | [RT-08](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-08/README.md) |
 
 En la toma que falló con la cámara IP no faltó un aviso, sobraron dos: eran dos personas muy juntas, con todo
 puesto, y el sistema avisó las dos faltas sin motivo.
@@ -168,7 +168,7 @@ uno sobre la ropa, y eso apaga la alerta sin que nadie lo note. Cambió con la r
 con una negra, el perfil operativo avisó en 0 de 2 tomas y Grounding DINO base, con otra persona, en
 2 de 2; con una blanca, el operativo avisó en 2 de 2, aunque otras veces falló con esa misma remera.
 También pesó la pose, y son muy pocas tomas para separar las causas
-([RT-09](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-09/README.md)).
+([RT-09](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-09/README.md)).
 
 **¿Cuánto tarda en avisar?** La mayor parte es espera a propósito: la regla exige que la falta dure 4
 segundos si es de casco, y 7 si es de chaleco. El resto es lo que tarda la persona en sacárselo y el
@@ -176,14 +176,14 @@ detector en dejar de verlo.
 
 | Qué se midió | Cuánto tarda | Prueba |
 |---|---|---|
-| Desde que se le pide a la persona sacarse el casco hasta la alerta | 6,2 segundos, la mediana de 14 tomas | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| Lo mismo con el chaleco | 13,2 segundos, en las 2 tomas en que avisó | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| De que la cámara capta un cuadro a que está analizado | 288 milésimas de segundo o menos, en 95 de cada 100 cuadros | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| De la alerta confirmada a la entrega del aviso | 22,9 milésimas o menos, en 95 de cada 100 | [DIST-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
+| Desde que se le pide a la persona sacarse el casco hasta la alerta | 6,2 segundos, la mediana de 14 tomas | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| Lo mismo con el chaleco | 13,2 segundos, en las 2 tomas en que avisó | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| De que la cámara capta un cuadro a que está analizado | 288 milésimas de segundo o menos, en 95 de cada 100 cuadros | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| De la alerta confirmada a la entrega del aviso | 22,9 milésimas o menos, en 95 de cada 100 | [DIST-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
 
 En una prueba aparte, de tres tomas, la misma cuenta por cuadro dio 495 milésimas: en una de ellas hubo
 unos 12 segundos en que todo tardó más, y no se encontró la causa
-([RT-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-03/README.md)).
+([RT-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-03/README.md)).
 
 Antes de medir, el equipo había estimado hasta 0,25 segundos de la captura al resultado. En las tomas del guion lo pasó uno
 de cada cinco cuadros: la cámara y el modelo tardaron más de lo previsto. Casi no cambia cuándo sale la alerta, porque lo que manda es la espera de la regla.
@@ -194,14 +194,14 @@ que tarda cada cuadro va de la captura al resultado, en milésimas, para 95 de c
 
 | Modelo y cámara | Avisó sin casco | Avisó sin chaleco | Tardó: casco · chaleco | Cuadros analizados por segundo | Cuadros descartados | Tarda cada cuadro | Prueba |
 |---|---|---|---|---|---|---|---|
-| Grounding DINO tiny, a 5 por segundo | 3 de 3 | 1 de 3 | 6,2 · 19,8 | 5,00 | 0 | 274 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| Grounding DINO tiny, a 15 | 3 de 3 | 1 de 3 | 6,0 · 10,0 | 5,70 | 1.493 | 416 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| Grounding DINO base, a 5 | 3 de 3 | 3 de 3 | 5,9 · 9,0 | 5,00 | 0 | 322 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| Grounding DINO base, a 15 | 1 de 1 | 1 de 1 | 6,2 · 9,6 | 4,93 | 545 | 448 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| YOLOE-26s, a 5 | 3 de 3 | 3 de 3 | 5,6 · 8,6 | 5,00 | 0 | 148 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| YOLOE-26s, a 15 | 3 de 3 | 3 de 3 | 5,7 · 8,5 | 14,99 | 0 | 124 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| YOLOE-26x, a 5 | 1 de 1 | 1 de 1 | 5,9 · 8,8 | 5,00 | 0 | 166 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| YOLOE-26x, a 15 | 2 de 2 | 2 de 2 | 5,8 · 8,6 | 14,94 | 4 | 141 | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| Grounding DINO tiny, a 5 por segundo | 3 de 3 | 1 de 3 | 6,2 · 19,8 | 5,00 | 0 | 274 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| Grounding DINO tiny, a 15 | 3 de 3 | 1 de 3 | 6,0 · 10,0 | 5,70 | 1.493 | 416 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| Grounding DINO base, a 5 | 3 de 3 | 3 de 3 | 5,9 · 9,0 | 5,00 | 0 | 322 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| Grounding DINO base, a 15 | 1 de 1 | 1 de 1 | 6,2 · 9,6 | 4,93 | 545 | 448 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| YOLOE-26s, a 5 | 3 de 3 | 3 de 3 | 5,6 · 8,6 | 5,00 | 0 | 148 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| YOLOE-26s, a 15 | 3 de 3 | 3 de 3 | 5,7 · 8,5 | 14,99 | 0 | 124 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| YOLOE-26x, a 5 | 1 de 1 | 1 de 1 | 5,9 · 8,8 | 5,00 | 0 | 166 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| YOLOE-26x, a 15 | 2 de 2 | 2 de 2 | 5,8 · 8,6 | 14,94 | 4 | 141 | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
 
 Lo que esta tabla muestra bien es la velocidad: con la cámara a 15 cuadros por segundo, solo los dos YOLOE
 siguen el ritmo. Los aciertos son muy pocas tomas y no ordenan a los modelos. En los clips del rodaje, con
@@ -221,12 +221,12 @@ queda firme en uno solo, el de 4.
 
 | Cuadros por segundo | Por escena | Por sujeto | Pruebas |
 |---|---|---|---|
-| 30, todos | 0,841 | 0,955 | [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md) · [ALR-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
-| unos 4, uno de cada 7 | 0,746 | 0,844 | [DEN-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-01/README.md) · [DEN-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-02/README.md) |
-| 2, uno de cada 15 | 0,719 | 0,820 | [DEN-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-03/README.md) · [DEN-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-04/README.md) |
-| cerca de 1, uno de cada 26 | 0,615 | 0,700 | [DEN-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-05/README.md) · [DEN-06](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-06/README.md) |
+| 30, todos | 0,841 | 0,955 | [ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md) · [ALR-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
+| unos 4, uno de cada 7 | 0,746 | 0,844 | [DEN-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-01/README.md) · [DEN-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-02/README.md) |
+| 2, uno de cada 15 | 0,719 | 0,820 | [DEN-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-03/README.md) · [DEN-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-04/README.md) |
+| cerca de 1, uno de cada 26 | 0,615 | 0,700 | [DEN-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-05/README.md) · [DEN-06](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-06/README.md) |
 
-[La respuesta completa, con todas las demoras](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/preguntas/en-vivo.md)
+[La respuesta completa, con todas las demoras](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/preguntas/en-vivo.md)
 
 ## 6. ¿Qué pasa en obra real?
 
@@ -240,13 +240,13 @@ En los otros 11 clips, 14 minutos sin nada que avisar, dio estas falsas alarmas:
 
 | Con qué | Por escena | Por sujeto | Pruebas |
 |---|---|---|---|
-| **Perfil operativo** | **26** | **137** | [ALR-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-07/README.md) · [ALR-08](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-08/README.md) |
-| El mismo modelo, exigiéndole más confianza | 25 | 179 | [ALR-10](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-10/README.md) |
-| Lo anterior, con una imagen más grande | 27 | 180 | [ALR-09](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-09/README.md) |
-| Reglas más exigentes para dar por puesto el casco y el chaleco | 23 | 241 | [ALR-14](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-14/README.md) |
-| Grounding DINO base | 29 | 108 | [ALR-17](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-17/README.md) |
-| YOLOE-26s | 23 | 223 | [ALR-12](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-12/README.md) |
-| YOLOE-26x | 23 | 253 | [ALR-16](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-16/README.md) |
+| **Perfil operativo** | **26** | **137** | [ALR-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-07/README.md) · [ALR-08](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-08/README.md) |
+| El mismo modelo, exigiéndole más confianza | 25 | 179 | [ALR-10](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-10/README.md) |
+| Lo anterior, con una imagen más grande | 27 | 180 | [ALR-09](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-09/README.md) |
+| Reglas más exigentes para dar por puesto el casco y el chaleco | 23 | 241 | [ALR-14](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-14/README.md) |
+| Grounding DINO base | 29 | 108 | [ALR-17](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-17/README.md) |
+| YOLOE-26s | 23 | 223 | [ALR-12](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-12/README.md) |
+| YOLOE-26x | 23 | 253 | [ALR-16](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-16/README.md) |
 
 En los 2 clips con infracción hubo otras: con el perfil operativo, 3 por escena y 11 por sujeto. Van aparte
 porque ahí sí había algo que avisar.
@@ -261,12 +261,12 @@ están en el cuadro.
 
 **Las cifras por sujeto no comparan modelos.** Cada uno deja sin juzgar a una parte distinta de las
 personas que detecta. Con el perfil operativo es el 43 % de las detecciones de persona
-([SEG-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/SEG-01/README.md)): de cada
+([SEG-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/SEG-01/README.md)): de cada
 100 veces que el detector marcó a alguien en un cuadro, 43 no se tuvieron en cuenta, porque todavía no lo había
 visto con confianza suficiente. No son 43 de cada 100 personas. Con los demás modelos no se midió.
 
 **Por qué se equivoca.** Cada una de las 137 se comparó con la referencia, con un criterio escrito
-antes ([ERR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ERR-01/README.md)):
+antes ([ERR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ERR-01/README.md)):
 
 | Causa | Falsas alarmas |
 |---|---|
@@ -281,14 +281,14 @@ personas ocupan poco del cuadro (la mitad mide menos de 195 píxeles de alto, so
 pesa el tamaño no se midió aparte. De las 137, 38 son de más: esa persona ya tenía una alerta. Acá sí cuentan como falsas alarmas, porque no había nada que avisar.
 
 Tampoco están repartidas: 96 de las 137 salen de un solo clip, `v06_c01`, el más largo y el que tiene más
-gente ([clip por clip](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-08/README.md#clip-por-clip)). Junta dos tercios del tiempo de personas anotado en esos 11. Las dos causas principales son las
+gente ([clip por clip](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-08/README.md#clip-por-clip)). Junta dos tercios del tiempo de personas anotado en esos 11. Las dos causas principales son las
 mismas que en el resto, aunque acá pesa más que el detector no vea el casco o el chaleco.
 
 La causa la asigna un programa. Para controlarlo, una IA miró 20 de esos cuadros sin saber qué causa
 tenían y una persona revisó sus respuestas, sin cambiar ninguna: coincidieron con el programa en el 75 %
 (kappa 0,561, un acuerdo moderado).
 
-[La respuesta completa](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/preguntas/obra-real.md)
+[La respuesta completa](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/preguntas/obra-real.md)
 
 ## 7. ¿Cuánto se puede confiar en estas cifras?
 
@@ -299,17 +299,17 @@ tenían y una persona revisó sus respuestas, sin cambiar ninguna: coincidieron 
   0,955 y 137 falsas alarmas, repiten lo que se midió al
   [elegir el algoritmo](#el-algoritmo-de-seguimiento-se-cambió-con-la-campaña-en-marcha): no son una predicción.
 - **Los datos son los declarados**: 6.477 imágenes, 47 videos y 33 archivos de los modelos (los pesos y su
-  configuración) coinciden con su huella ([INT-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/INT-01/README.md),
-  [INT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/INT-02/README.md),
-  [INT-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/INT-03/README.md)).
+  configuración) coinciden con su huella ([INT-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/INT-01/README.md),
+  [INT-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/INT-02/README.md),
+  [INT-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/INT-03/README.md)).
 - **Las conclusiones aguantan errores chicos en los tiempos anotados.** Moviendo al azar los bordes de cada
   infracción hasta medio segundo, 10 de las 12 comparaciones se sostienen siempre (en la de obra
   real solo se mueven faltas más cortas que el mínimo); las otras dos, en el 98 % y el 73 % de los casos
-  ([GT-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/GT-02/README.md)).
+  ([GT-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/GT-02/README.md)).
 - **Lo que falta:** cada clip de la referencia lo anotó una sola persona, sin una segunda que la
   controle.
 
-[La respuesta completa](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/preguntas/confianza.md)
+[La respuesta completa](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/preguntas/confianza.md)
 
 ## ¿Y si se entrena con fotos de obra?
 
@@ -318,8 +318,8 @@ medir se fijó qué tenía que pasar: ganar en cabezas descubiertas sin olvidar 
 
 | Ajuste fino | Qué ganó | Qué perdió | Detalle |
 |---|---|---|---|
-| **1.** Una parte mínima del modelo | Cabeza descubierta, de 0,000 a 0,045. Se pedía subir 0,050 | Persona, −11,6 %. El tope era −10 % | [`t1_go_no_go`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/manifests/t1_go_no_go_1167640.json) |
-| **2.** El modelo completo | Cabeza descubierta, de 0,000 a 0,091. Cumple | Persona, −49,7 %; casco, −40,6 %; chaleco, −65,6 % | [`t2_go_no_go`](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/manifests/t2_go_no_go_1167982.json) |
+| **1.** Una parte mínima del modelo | Cabeza descubierta, de 0,000 a 0,045. Se pedía subir 0,050 | Persona, −11,6 %. El tope era −10 % | [`t1_go_no_go`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/finetuning/manifests/t1_go_no_go_1167640.json) |
+| **2.** El modelo completo | Cabeza descubierta, de 0,000 a 0,091. Cumple | Persona, −49,7 %; casco, −40,6 %; chaleco, −65,6 % | [`t2_go_no_go`](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/finetuning/manifests/t2_go_no_go_1167982.json) |
 
 Ninguno cumplió todo y ninguno se adoptó: la plataforma sigue con los modelos sin entrenar.
 
@@ -334,7 +334,7 @@ Ninguno cumplió todo y ninguno se adoptó: la plataforma sigue con los modelos 
   tercero, con Grounding DINO, solo se corría si uno de los anteriores cumplía todo.
 
 Vale para YOLOE-26s con estas imágenes; no dice que entrenar no sirva.
-[Las condiciones, los resultados y las curvas](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/finetuning/README.md).
+[Las condiciones, los resultados y las curvas](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/finetuning/README.md).
 
 ## Qué cambió desde la etapa de desarrollo
 
@@ -345,14 +345,14 @@ la de la derecha.
 
 | Resultado | Desarrollo | Final | Por qué cambió | Prueba |
 |---|---|---|---|---|
-| Alertas del rodaje, por escena (F1) | 0,789 | **0,841** | En octubre se [corrigió la referencia](../evidencia/material-de-video.md#qué-cambió-en-la-referencia-y-cuándo) de ocho clips. El detector y la regla son los mismos | [ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md) |
-| Alertas del rodaje, por sujeto (F1) | 0,930 | **0,955** | Esa corrección la bajó a 0,899. Después [se cambió el algoritmo que sigue a las personas](#el-algoritmo-de-seguimiento-se-cambió-con-la-campaña-en-marcha) | [ALR-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
-| Falsas alarmas en obra real, por sujeto | 323 | **137** | El mismo reemplazo: el algoritmo nuevo no juzga a una persona hasta que el detector la ve con confianza alta. Aparte, acierta una infracción menos: a esa persona la avisa antes de tiempo | [ALR-08](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-08/README.md) |
-| Ritmos en los que es firme la ventaja de seguir a cada persona | 4 de 4 | **2 de 4** | Las dos correcciones anteriores. Sigue en los cuatro, pero es menos segura de lo que se había dicho | [DEN-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DEN-07/README.md) |
-| Rodaje con Grounding DINO base, por escena (F1) | 0,704 | **0,676** | La referencia corregida, y una parte de sus pesos que la biblioteca no cargaba, sin avisar. Se detectó al verificar las huellas y se arregló antes de la campaña | [ALR-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-03/README.md) |
-| YOLOE en vivo | ninguna alerta confiable en 3 tomas, con YOLOE-26x | **6 de 6 tomas como el guion con YOLOE-26s**, y 3 de 3 con YOLOE-26x en una serie que quedó incompleta | Otro equipo, otra configuración de cámara y la persona más cerca. En una de las tomas con YOLOE-26x hubo además un aviso de chaleco antes de tiempo. En el rodaje los dos siguen lejos del perfil operativo | [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md) |
-| Cuadros analizados por segundo, en vivo | 1,2 a 4,4 | **5 de 5** | Otro equipo y otra configuración de cámara, y una cuenta corregida: antes se dividía por toda la corrida, incluido abrir y cerrar la cámara | [RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) |
-| Entrega del aviso, 95 de cada 100 | 64,5 ms | **22,9 ms** | Otro equipo y otro servidor de mensajes | [DIST-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
+| Alertas del rodaje, por escena (F1) | 0,789 | **0,841** | En octubre se [corrigió la referencia](../evidencia/material-de-video.md#qué-cambió-en-la-referencia-y-cuándo) de ocho clips. El detector y la regla son los mismos | [ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md) |
+| Alertas del rodaje, por sujeto (F1) | 0,930 | **0,955** | Esa corrección la bajó a 0,899. Después [se cambió el algoritmo que sigue a las personas](#el-algoritmo-de-seguimiento-se-cambió-con-la-campaña-en-marcha) | [ALR-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-02/README.md) |
+| Falsas alarmas en obra real, por sujeto | 323 | **137** | El mismo reemplazo: el algoritmo nuevo no juzga a una persona hasta que el detector la ve con confianza alta. Aparte, acierta una infracción menos: a esa persona la avisa antes de tiempo | [ALR-08](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-08/README.md) |
+| Ritmos en los que es firme la ventaja de seguir a cada persona | 4 de 4 | **2 de 4** | Las dos correcciones anteriores. Sigue en los cuatro, pero es menos segura de lo que se había dicho | [DEN-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DEN-07/README.md) |
+| Rodaje con Grounding DINO base, por escena (F1) | 0,704 | **0,676** | La referencia corregida, y una parte de sus pesos que la biblioteca no cargaba, sin avisar. Se detectó al verificar las huellas y se arregló antes de la campaña | [ALR-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-03/README.md) |
+| YOLOE en vivo | ninguna alerta confiable en 3 tomas, con YOLOE-26x | **6 de 6 tomas como el guion con YOLOE-26s**, y 3 de 3 con YOLOE-26x en una serie que quedó incompleta | Otro equipo, otra configuración de cámara y la persona más cerca. En una de las tomas con YOLOE-26x hubo además un aviso de chaleco antes de tiempo. En el rodaje los dos siguen lejos del perfil operativo | [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md) |
+| Cuadros analizados por segundo, en vivo | 1,2 a 4,4 | **5 de 5** | Otro equipo y otra configuración de cámara, y una cuenta corregida: antes se dividía por toda la corrida, incluido abrir y cerrar la cámara | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| Entrega del aviso, 95 de cada 100 | 64,5 ms | **22,9 ms** | Otro equipo y otro servidor de mensajes | [DIST-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
 
 ### El algoritmo de seguimiento se cambió con la campaña en marcha
 
@@ -375,23 +375,23 @@ con menos de 0,70 de confianza, da el mismo F1 en el rodaje y 74 falsas alarmas 
 para otra cosa: separar cuánto de la mejora viene de seguir mejor a la gente y cuánto de no juzgarla. Juzga
 todavía menos, porque deja afuera el 62 % de las detecciones de persona, contra el 43 %. Y ese 0,70 lo habríamos
 elegido nosotros, sobre los mismos videos con los que se mide; el de BoT-SORT es el que publicaron sus autores.
-[La regla, los cinco algoritmos y los resultados anteriores](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/README.md#el-algoritmo-de-seguimiento-se-cambió-con-la-campaña-en-marcha).
+[La regla, los cinco algoritmos y los resultados anteriores](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/README.md#el-algoritmo-de-seguimiento-se-cambió-con-la-campaña-en-marcha).
 
 ## Sobre las 55 pruebas
 
 Se corrieron en una notebook con una placa NVIDIA RTX 4060. 52 quedaron completas y a 3
-[les faltó una parte](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/README.md#las-pruebas-parciales):
+[les faltó una parte](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/README.md#las-pruebas-parciales):
 
-- [RT-03](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-03/README.md):
+- [RT-03](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-03/README.md):
   una configuración de la cámara que la red de ese equipo no soportaba.
-- [RT-05](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-05/README.md):
+- [RT-05](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-05/README.md):
   5 de sus 24 tomas. Faltaba tiempo, y el equipo recortó donde daba el resultado por decidido. Como se
   eligió mirando resultados, esas combinaciones no se leen como un resultado propio.
-- [RT-09](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-09/README.md):
+- [RT-09](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-09/README.md):
   una combinación de remera y palabras. La falla que buscaba ya estaba documentada.
 
 La lista completa está en el
-[índice de resultados](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/README.md#las-55-pruebas).
+[índice de resultados](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/README.md#las-55-pruebas).
 Las letras de cada código dicen de qué trata: IMG, imágenes · EXT, clases nuevas · PER, estado de cada
 persona · ALR, alertas en los clips · DEN, menos cuadros por segundo · RT, en vivo · DIST, envío del
 aviso · ERR, causas de error · SEG, identidad de cada persona · VIS, cuadros anotados · GT, la
@@ -401,13 +401,13 @@ referencia · INT, integridad de los datos · PLAT, el equipo.
 
 - **No es un sistema listo para una obra.** En video real da demasiadas falsas alarmas.
 - **Siguiendo a cada persona, no juzga a todas.** En obra real deja afuera el 43 % de las detecciones de
-  persona ([SEG-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/SEG-01/README.md)),
+  persona ([SEG-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/SEG-01/README.md)),
   y con 2 infracciones no se puede medir cuántas faltas se pierden por eso.
 - **En vivo, la falta de chaleco se escapa.** La avisó en 2 de 6 tomas, y en ninguna de 10 con un chaleco
   amarillo y una remera negra. Depende de la ropa que hay debajo
-  ([RT-04](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-04/README.md) ·
-  [RT-07](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-07/README.md) ·
-  [RT-08](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/RT-08/README.md)).
+  ([RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) ·
+  [RT-07](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-07/README.md) ·
+  [RT-08](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-08/README.md)).
 - **Los videos no son material nuevo.** Son los mismos 47 de la etapa de desarrollo; no se guardó una parte
   aparte para el final. El modelo, las palabras y las reglas se fijaron antes de grabar el rodaje. El
   algoritmo de seguimiento, en cambio, se eligió sobre estos mismos videos.
@@ -421,9 +421,9 @@ referencia · INT, integridad de los datos · PLAT, el equipo.
 - **La referencia se corrigió con resultados a la vista.** En octubre, antes de la campaña, se revisaron 8 clips del
   rodaje con ayuda de una IA que ya había visto las alertas de la etapa de desarrollo. Con las mismas alertas, el F1
   por escena pasó de 0,789 a 0,841
-  ([ALR-01](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-01/README.md)), y por
+  ([ALR-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-01/README.md)), y por
   sujeto, de 0,930 a 0,899
-  ([ALR-02](https://github.com/simonll4/e-ovrt_experimental-setup/blob/main/results/gen2/ALR-02/README.md);
+  ([ALR-02](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/ALR-02/README.md);
   [cómo se hizo](../evidencia/material-de-video.md#qué-cambió-en-la-referencia-y-cuándo)).
 - **No se midió si el sistema identifica a quien está en falta entre varias personas.** Se cuenta la falta y el
   momento. En el rodaje los 32 aciertos siguiendo a cada persona señalan bien, pero en 29 había una sola persona en
