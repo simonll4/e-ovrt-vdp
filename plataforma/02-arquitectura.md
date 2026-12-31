@@ -35,9 +35,13 @@ Las rutas, los umbrales y las reglas se declaran en archivos YAML. Los tres serv
 igual: `POST /api/runs` lanza una corrida, y `GET /healthz` y `GET /readyz` dicen si están vivos y
 listos. El modelo se carga una sola vez, al arrancar el plano de medios, y no en cada corrida.
 
-El modelo corre en la GPU con PyTorch, en media precisión y tal como se publica. El video de la cámara IP y los clips
-se decodifican por software. No se usaron ONNX Runtime, TensorRT ni NVDEC, que podrían acelerarlo: cuánto, no se
-midió. El detalle está en
+El modelo corre en la GPU con PyTorch, en media precisión. Sus pesos son los publicados y no se tocan: lo que se elige
+es qué palabras buscar, a qué tamaño entra la imagen y desde qué puntaje vale una detección. El video de la cámara IP y
+los clips lo descomprime FFmpeg, en el procesador.
+
+No se usó un programa que acelere el modelo, como TensorRT u ONNX Runtime, ni el decodificador de la placa de video
+(NVDEC). Acelerar así el modelo es usar otra versión de él: puede detectar distinto, y habría que volver a medir todo.
+Cuánto daría no se midió. Descomprimir el video en la placa no cambiaría el ritmo, que lo pone el modelo. El detalle está en
 [«Con qué se ejecuta»](https://github.com/simonll4/e-ovrt-vdp-media-plane/blob/main/docs/architecture.md#con-qué-se-ejecuta).
 
 ## Lo que intercambian
@@ -88,6 +92,10 @@ Un solo archivo de Docker Compose describe los 13 contenedores: la consola, el p
 distribución, el servidor MQTT y nueve instancias del plano de medios, una por configuración del
 modelo, que la consola prende y apaga. Así corrió la campaña final, y el registro de ese equipo está
 en [PLAT-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/PLAT-01/README.md).
+
+Todo corre en una sola computadora con placa de video, al lado de la cámara y sin servicios en la nube. Es una
+instalación de laboratorio:
+[qué haría falta para usarla en una obra](04-escenarios-dbe-ebe.md#qué-haría-falta-para-usarla-en-una-obra).
 
 La regla que la hace portable: la consola, el plano de control y la distribución ven la carpeta de
 trabajo en la misma ruta que la máquina donde corren, porque se pasan rutas de archivos y no los

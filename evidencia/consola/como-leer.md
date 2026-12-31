@@ -33,7 +33,7 @@ La consola de `e-ovrt_experimental-setup/webconsole` muestra la evidencia del in
 
 ### 5. Qué pasa en tiempo real
 
-- **Qué se hizo.** Se repitió el banco con menos fotogramas por segundo, a tres densidades, y se corrió el rodaje en vivo con la plataforma en contenedores: con la OAK-D, con la cámara IP y con varios motores. La entrega por MQTT se midió aparte, como el tramo aparte que es.
+- **Qué se hizo.** Se repitió el banco con menos fotogramas por segundo, a tres densidades, y se corrió el rodaje en vivo con la plataforma en contenedores: con la OAK-D, con la cámara IP y con varios modelos. La entrega por MQTT se midió aparte, como el tramo aparte que es.
 - **Por qué.** Offline se procesa cada fotograma; en vivo no. Una ganancia que se evapora al bajar la densidad no sirve para operar. Y los tramos de la cadena tienen cada uno su reloj y su dueño: no se suman percentiles entre tramos.
 - **Qué quedó.** En vivo la cadena procesa la cadencia de la cámara de la demo y la alerta llega en segundos, que es lo que la persistencia del patrón espera a propósito; la distribución no es el cuello. Seguir a cada persona sigue sumando con menos densidad, pero su intervalo excluye el cero solo en algunas densidades.
 

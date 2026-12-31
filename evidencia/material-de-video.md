@@ -16,8 +16,13 @@ Este repositorio no publica ningún video. Lo que se anotó sobre ellos sí es p
 **No es una obra.** Se filmó en una jornada, el 25 de julio de 2026, en una sala que una empresa de
 Córdoba le prestó al equipo. Los que aparecen son los autores, que actúan siguiendo un guion, con
 casco y chalecos de seguridad reales. Casi siempre hay una sola persona en cuadro. Se usaron dos
-cámaras, una OAK-D Pro PoE y una cámara IP, y se grabó y recortó desde la consola. Son casi 18
-minutos en total.
+cámaras, una OAK-D Pro PoE (26 clips) y una cámara IP (8), y se grabó y recortó desde la consola. Son
+casi 18 minutos en total.
+
+Todos los clips están comprimidos en H.264, a 30 cuadros por segundo. La cámara IP grabó a 15, así que en
+sus 8 clips cada cuadro está dos veces. Lo comprobamos sin la copia, con los dos perfiles de Grounding DINO:
+salen las mismas alertas. Qué cámara grabó cada uno está en [la ficha del rodaje](https://github.com/Pandulc/e-ovrt_datasets/blob/main/datasets-videos/docs/ficha-eventos-rodaje.md)
+(la cámara IP figura como DVR).
 
 El número que sigue a la `p` en el nombre del clip dice qué guion es:
 

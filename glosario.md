@@ -91,8 +91,8 @@ completo, con el nombre que tiene cada cosa en el código, está en
 | **MQTT** | Un protocolo de mensajería. Un programa publica en un canal de un servidor intermediario, el *broker*, y el servidor se lo pasa a quien esté suscripto. |
 | **DBE** | *Dataset-Based Evaluation*: evaluar en diferido, sobre videos o imágenes guardados. |
 | **EBE** | *Environment-Based Evaluation*: evaluar en vivo, con una cámara. |
-| **OAK-D** | La cámara de la demostración, conectada por red. |
-| **RTSP** | El protocolo con que transmiten las cámaras IP comunes. |
+| **OAK-D** | La cámara de la demostración, conectada por red. Es programable: la plataforma le carga qué capturar y cómo. Usa un protocolo propio, XLink. |
+| **RTSP** | El protocolo con que transmiten las cámaras IP comunes. Acá va sobre TCP, para que no se pierdan partes de la imagen. |
 
 ## Los códigos
 

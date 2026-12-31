@@ -178,6 +178,7 @@ detector en dejar de verlo.
 |---|---|---|
 | Desde que se le pide a la persona sacarse el casco hasta la alerta | 6,2 segundos, la mediana de 14 tomas | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
 | Lo mismo con el chaleco | 13,2 segundos, en las 2 tomas en que avisó | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
+| Sin casco, con la cámara IP | 7,6 segundos con el video secundario (2 tomas) y 6,9 con el principal (1). Incluyen una demora fija, de unos 1,1 y 0,7 segundos: los cuadros que retiene, al descomprimir, el programa que lee el video | [RT-06](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-06/README.md) |
 | De que la cámara capta un cuadro a que está analizado | 288 milésimas de segundo o menos, en 95 de cada 100 cuadros | [RT-04](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/RT-04/README.md) |
 | De la alerta confirmada a la entrega del aviso | 22,9 milésimas o menos, en 95 de cada 100 | [DIST-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/DIST-01/README.md) |
 
@@ -400,6 +401,7 @@ referencia · INT, integridad de los datos · PLAT, el equipo.
 ## Límites
 
 - **No es un sistema listo para una obra.** En video real da demasiadas falsas alarmas.
+  [Qué haría falta](../plataforma/04-escenarios-dbe-ebe.md#qué-haría-falta-para-usarla-en-una-obra).
 - **Siguiendo a cada persona, no juzga a todas.** En obra real deja afuera el 43 % de las detecciones de
   persona ([SEG-01](https://github.com/simonll4/e-ovrt-vdp-experimental-setup/blob/main/results/gen2/SEG-01/README.md)),
   y con 2 infracciones no se puede medir cuántas faltas se pierden por eso.
@@ -416,7 +418,8 @@ referencia · INT, integridad de los datos · PLAT, el equipo.
 - **En obra real hay solo 2 infracciones y 14 minutos sin ninguna, y es una sola obra**, la construcción
   de un hospital. Alcanza para ver que falla, no para calcular una tasa de falsas alarmas por hora que
   sirva como promesa de uso.
-- **En vivo son pocas tomas.** Se cuentan de a una; no dan porcentajes.
+- **En vivo son pocas tomas**, actuadas y con una cámara por vez, conectada por cable. Se cuentan de a una; no
+  dan porcentajes ni dicen cómo andaría en una obra.
 - **Una sola persona anotó cada clip**, sin una segunda anotación ni una medida de acuerdo.
 - **La referencia se corrigió con resultados a la vista.** En octubre, antes de la campaña, se revisaron 8 clips del
   rodaje con ayuda de una IA que ya había visto las alertas de la etapa de desarrollo. Con las mismas alertas, el F1
